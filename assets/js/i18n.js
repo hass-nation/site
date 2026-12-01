@@ -364,18 +364,18 @@
     "footer.perfMode": { en: "performance mode", fr: "mode performance", it: "modalità prestazioni", ja: "パフォーマンスモード", zh: "性能模式" },
     "footer.selectTheme": { en: "select theme", fr: "choisir le thème", it: "seleziona tema", ja: "テーマを選択", zh: "选择主题" },
     "footer.videoBg": {
-      en: "Video Backgrounds: Your Video Credit Here.",
+      en: "Video Backgrounds: optional.",
       fr: "Arrière-plans vidéo : Votre crédit vidéo ici.",
       it: "Sfondi video: Il tuo credito video qui.",
       ja: "動画背景：ここに動画のクレジットを記載。",
       zh: "视频背景：请在此填写视频来源。"
     },
     "footer.hosted": {
-      en: "Hosted using GitHub Pages & Firebase.",
-      fr: "Hébergé avec GitHub Pages et Firebase.",
-      it: "Ospitato con GitHub Pages e Firebase.",
-      ja: "GitHub Pages と Firebase でホスト。",
-      zh: "由 GitHub Pages 与 Firebase 托管。"
+      en: "Hosted on GitHub Pages.",
+      fr: "Hébergé avec GitHub Pages.",
+      it: "Ospitato con GitHub Pages.",
+      ja: "GitHub Pages でホスト。",
+      zh: "由 GitHub Pages 托管。"
     },
     "footer.releaseLog": {
       en: "First publication: January 1st 2026. Latest update: January 1st 2026. See release log <a href=\"./releases\">here</a>.",

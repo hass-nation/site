@@ -1,9 +1,9 @@
 {
   "name": "Hassan Ejaz",
   "short_name": "Hassan Ejaz",
-  "description": "Your Job Title at Your Company.",
-  "id": "https://example.com/",
-  "start_url": "/",
+  "description": "Computer Science student at City St George’s, University of London.",
+  "id": "https://hass-nation.github.io/site/",
+  "start_url": "/site/",
   "scope": "/",
   "display": "standalone",
   "lang": "en-GB",

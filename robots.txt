@@ -31,4 +31,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://hass-nation.github.io/site/sitemap.xml

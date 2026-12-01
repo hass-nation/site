@@ -1,13 +1,6 @@
-/* TEAM */
 Name: Hassan Ejaz
-Location: Your City, Your Country
-Site: https://example.com/
-Contact: hello@example.com
-GitHub: https://github.com/your-username
-LinkedIn: https://www.linkedin.com/in/your-username
-
-/* SITE */
-Standards: HTML5, CSS3, JSON-LD, Schema.org Person
-Language: en-GB, fr, it, ja, zh
-Doctype: HTML5
+Site: https://hass-nation.github.io/site/
+Focus: Computer science, quantitative finance, algorithms, market microstructure
+Education: BSc Computer Science, City St George’s, University of London (2026–2029)
+GitHub: https://github.com/hass-nation
 Components: GitHub Pages

@@ -52,12 +52,10 @@
 </div>
 
 <div class="site-footer-inner wow animated fadeIn" data-wow-delay="0.15s">
-    <p class="site-footer-tiny" data-i18n="footer.videoBg">Video Backgrounds: Your Video Credit Here. </p>
+    <p class="site-footer-tiny" data-i18n="footer.videoBg">Optional video background; adjust it in settings.</p>
     <div style="display:flex;align-items:center;gap:0.6rem;margin-left:auto;">
-        <p class="site-footer-tiny" style="margin:0;" data-i18n="footer.hosted">Hosted using GitHub Pages & Firebase. </p>
-        <a href="https://hitscounter.dev/history?url=https://example.com" target="_blank" rel="noopener" class="visitor-counter-wrap" aria-label="Visitor count" data-i18n-aria="footer.visitorCount">
-            <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fexample.com&label=Hits&icon=github&color=%23198754&message=&style=flat-square&tz=Europe%2FLondon">
-        </a>
+        <p class="site-footer-tiny" style="margin:0;" data-i18n="footer.hosted">Hosted on GitHub Pages. </p>
+        
     </div>
 </div>
 
