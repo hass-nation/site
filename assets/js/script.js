@@ -2497,7 +2497,7 @@ function buildMarkdownUrlCandidates(path) {
 
   const locationDir = `${locationUrl.origin}${locationBasePath}`;
 
-  const bootScript = document.querySelector('script[src$="assets/js/script.js"], script[src*="/assets/js/script.js"]');
+  const bootScript = document.querySelector('script[src*="assets/js/script.js"]');
   const scriptSrc = bootScript?.src || document.currentScript?.src || locationHref;
   const scriptDir = scriptSrc.endsWith("/")
     ? scriptSrc
@@ -2515,6 +2515,7 @@ function buildMarkdownUrlCandidates(path) {
   }
 
   const candidates = [
+    repoBase ? new URL(normalized, repoBase).toString() : "",
     normalized,
     `./${normalized}`,
     new URL(normalized, locationHref).toString(),
@@ -2533,7 +2534,7 @@ async function loadMarkdown(path, { forceRefresh = false } = {}) {
 
   for (const candidate of candidates) {
     try {
-      const response = await fetch(candidate, { cache: forceRefresh ? "no-store" : "default" });
+      const response = await fetch(candidate, { cache: forceRefresh ? "no-store" : "no-cache" });
       if (response.ok) {
         return response.text();
       }
@@ -6251,7 +6252,7 @@ async function fetchAllMarkdownPages({ forceRefresh = false } = {}) {
     loadMarkdown("pages/settings.md", opts),
     loadMarkdown("pages/apps.md", opts),
     loadMarkdown("pages/textbook-project.md", opts)
-  ]);
+  ].map((request) => request.catch(() => "")));
 
   return { homeRaw, projectsRaw, experienceRaw, resourcesRaw, musicRaw, blogRaw, infoRaw, releasesRaw, settingsRaw, appsRaw, textbookProjectRaw };
 }
@@ -6553,7 +6554,7 @@ if (IS_DEV) {
   let isOpen = false;
 
   function populateGrid() {
-    return fetch("/switcher/apps.json")
+    return fetch(buildMarkdownUrlCandidates("switcher/apps.json")[0])
       .then((r) => {
         if (!r.ok) throw new Error("apps.json " + r.status);
         return r.json();
@@ -6572,7 +6573,7 @@ if (IS_DEV) {
           const icon = document.createElement("div");
           icon.className = "app-switcher-icon";
           const img = document.createElement("img");
-          img.src = "/switcher/icons/" + app.icon;
+          img.src = buildMarkdownUrlCandidates("switcher/icons/" + app.icon)[0];
           img.alt = app.name;
           img.loading = "lazy";
           icon.appendChild(img);

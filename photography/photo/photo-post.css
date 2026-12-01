@@ -107,7 +107,7 @@ html, body, .pp-shell, .pp-shell * { cursor: auto !important; }
   width: 1.75rem;
   height: 1.75rem;
   border: 2px solid var(--border);
-  border-top-color: #22c55e;
+  border-top-color: #8b50c7;
   border-radius: 50%;
   animation: pp-spin 0.75s linear infinite;
 }
@@ -144,7 +144,7 @@ html, body, .pp-shell, .pp-shell * { cursor: auto !important; }
 
 /* ── Title ──────────────────────────────────────────────────── */
 .pp-title {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", 'Fraunces', Georgia, serif
   font-size: clamp(1.5rem, 3.8vw, 2.4rem);
   font-weight: 300;
   font-style: italic;
@@ -211,7 +211,7 @@ html, body, .pp-shell, .pp-shell * { cursor: auto !important; }
 
 /* ── Description ────────────────────────────────────────────── */
 .pp-description {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", 'Fraunces', Georgia, serif
   font-size: 1.08rem;
   font-weight: 300;
   line-height: 1.75;

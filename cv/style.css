@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
 /* ══════════════════════════════════════════════════════════════════
    /cv — an interactive recreation of
    assets/documents/cv_latest.pdf (612 × 792 pt, 1 page).
@@ -136,11 +138,11 @@
   --u: calc(min(100vw, var(--sheet-max)) / 612);
   --vw: 100vw;
 
-  --ink: #000;
-  --paper: #fff;
-  --link: #7f7f7f;          /* the PDF's own 50% grey for hyperlinks */
-  --link-hot: #467785;      /* the portfolio sheet's teal, on hover  */
-  --accent: #f2aa83;        /* and its apricot, for the sweep        */
+  --ink: #24143d;
+  --paper: #fff8ec;
+  --link: #64359a;          /* the PDF's own 50% grey for hyperlinks */
+  --link-hot: #64359a;      /* the portfolio sheet's teal, on hover  */
+  --accent: #ffc387;        /* and its apricot, for the sweep        */
 
   /* Fraunces "72pt SuperSoft" == opsz 72, SOFT 100. The CV's PDF sets
      WONK 0 — its ampersands and 'a's are the plain forms, not the
@@ -166,7 +168,7 @@ body {
   overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
-  font-family: "CMU Sans Serif", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "CMU Sans Serif", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -225,7 +227,7 @@ a:focus-visible {
   animation: nav-in 0.8s var(--ease-out) 0.9s forwards;
 }
 .floating-nav .pill {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: 12.5px;
   font-weight: 600;
   font-variation-settings: var(--hard);
@@ -309,7 +311,7 @@ a:focus-visible {
   position: relative;
   margin: 0 0 calc(6.9 * var(--u));
   padding-bottom: calc(3.4 * var(--u));
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(7.97 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -353,7 +355,7 @@ a:focus-visible {
   justify-content: space-between;
   gap: calc(12 * var(--u));
   margin: 0 0 calc(2.6 * var(--u));
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(9.96 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -421,7 +423,7 @@ a:focus-visible {
   position: absolute;
   right: 0;
   top: 0.08em;
-  font-family: "CMU Sans Serif", sans-serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "CMU Sans Serif", sans-serif
   font-size: 0.62em;
   font-weight: 700;
   color: var(--link);
@@ -544,15 +546,15 @@ b, strong { font-weight: 700; }
 .muted { color: var(--link); }
 .is,
 .isr {
-  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Instrument Serif", Georgia, "Times New Roman", serif
   /* Instrument Serif runs small on the same em; the file's labels sit
      optically level with the CMU text around them at this ratio. */
   font-size: 1.1em;
 }
 .is { font-style: italic; }
 .isr { font-style: normal; }
-.dot { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
-.hanzi-name { font-family: "Ma Shan Zheng", "Noto Serif JP", serif; }
+.dot { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif }
+.hanzi-name { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Ma Shan Zheng", "Noto Serif JP", serif }
 
 /* Inline emphasis lights up on its own, as on the portfolio sheet. */
 .prose b,
@@ -600,7 +602,7 @@ b, strong { font-weight: 700; }
 
 .hanzi {
   margin: 0;
-  font-family: "Ma Shan Zheng", "Noto Serif JP", serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Ma Shan Zheng", "Noto Serif JP", serif
   font-size: calc(7.97 * var(--u));
   line-height: 1.25;
   cursor: default;
@@ -610,7 +612,7 @@ b, strong { font-weight: 700; }
 
 .name {
   margin: calc(1.6 * var(--u)) 0 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(17.215 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -626,7 +628,7 @@ b, strong { font-weight: 700; }
 }
 .whereabouts {
   margin: calc(2.6 * var(--u)) 0 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-weight: 400;
   font-variation-settings: var(--soft);
   font-size: calc(6.974 * var(--u));
@@ -634,7 +636,7 @@ b, strong { font-weight: 700; }
 }
 .contact {
   margin: calc(1.9 * var(--u)) 0 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-weight: 300;
   font-variation-settings: var(--soft);
   font-size: calc(6.3765 * var(--u));
@@ -851,7 +853,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 .chip-group { margin: calc(6 * var(--u)) 0 0; }
 .chip-group > h4 {
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Instrument Serif", Georgia, serif
   font-size: calc(8.6 * var(--u));
   font-weight: 400;
   line-height: 1.25;
@@ -906,7 +908,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 }
 .port-callout-kicker {
   display: block;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Instrument Serif", Georgia, serif
   font-style: italic;
   font-size: calc(6.97 * var(--u));
   color: var(--link-hot);
@@ -914,7 +916,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 .port-callout-title {
   display: block;
   margin-top: calc(1.4 * var(--u));
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(11.5 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -941,7 +943,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 }
 .page-title {
   margin: 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(20 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -968,7 +970,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
   margin: calc(var(--sz, 14px) / -2) 0 0 calc(var(--sz, 14px) / -2);
   z-index: 9;
   pointer-events: none;
-  color: var(--sc, #f2aa83);
+  color: var(--sc, #ffc387);
   opacity: 0;
   will-change: transform, opacity;
   animation: spark-pop var(--dur, 900ms) cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
@@ -1177,7 +1179,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 .sheets-ready .head-open { display: inline-block; }
 
 .head-open {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(6.6 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--hard);
@@ -1275,7 +1277,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 .page-card:focus-visible::before { transform: scaleX(1); }
 
 .page-card-kicker {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(6.4 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--hard);
@@ -1283,7 +1285,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
   color: var(--link);
 }
 .page-card-title {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(9.96 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -1442,7 +1444,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
   backdrop-filter: blur(10px) saturate(1.4);
 }
 .cv-sheet-bar-title {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: 12.5px;
   font-weight: 600;
   font-variation-settings: var(--hard);
@@ -1462,7 +1464,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
   border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 999px;
   background: var(--paper);
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: 12.5px;
   font-weight: 600;
   font-variation-settings: var(--hard);
@@ -1487,7 +1489,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 
 .cv-sheet-body h2 {
   margin: calc(2.4 * var(--u)) 0 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(17 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);
@@ -1495,7 +1497,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
 }
 .cv-sheet-body h3 {
   margin: calc(9 * var(--u)) 0 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Instrument Serif", Georgia, serif
   font-size: calc(9.6 * var(--u));
   font-weight: 400;
   line-height: 1.25;
@@ -1513,7 +1515,7 @@ a:hover .ico { fill: var(--link-hot); transform: translateY(-0.12em) scale(1.12)
   margin: calc(9 * var(--u)) 0 0;
   padding-top: calc(5 * var(--u));
   border-top: 1px solid rgba(0, 0, 0, 0.12);
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", "Fraunces", Georgia, serif
   font-size: calc(8.4 * var(--u));
   font-weight: 600;
   font-variation-settings: var(--soft);

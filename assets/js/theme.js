@@ -894,7 +894,7 @@
     // Last-updated date from GitHub API
     var dateEl = footer.querySelector("#footer-last-updated");
     if (dateEl) {
-      fetch("https://api.github.com/repos/your-username/portfolio-template")
+      fetch("https://api.github.com/repos/hass-nation/site")
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (!data.pushed_at) return;
