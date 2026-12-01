@@ -19,7 +19,7 @@ Search the whole repo for these placeholders and replace them:
 
 | Placeholder | Replace with |
 | --- | --- |
-| `Your Name` | your name |
+| `Hassan Ejaz` | your name |
 | `Your Job Title`, `Your Company`, `Your University`, `Your School` | your details |
 | `example.com` | your domain (also used in `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD and `<link rel="canonical">`) |
 | `hello@example.com` | your email |
@@ -29,7 +29,7 @@ Search the whole repo for these placeholders and replace them:
 Handy one-liner (macOS/Linux; review the diff afterwards):
 
 ```bash
-grep -rIl "Your Name" . --exclude-dir=.git | xargs sed -i 's/Your Name/Ada Lovelace/g'
+grep -rIl "Hassan Ejaz" . --exclude-dir=.git | xargs sed -i 's/Hassan Ejaz/Ada Lovelace/g'
 ```
 
 Then replace the placeholder media in `assets/images/` (`profile.png`, `favicon.png`, `apple-touch-icon.png`, `og-image.jpg`, `home-carousel/`, `cv/`, `portfolio/`), `photos/`, `assets/audio/` and `assets/documents/` (CV and portfolio PDFs), and edit `CNAME` if you use a custom domain (the file is not included; create it with your domain on one line).

@@ -39,7 +39,7 @@
 </style>
 
 <div class="site-footer-inner wow animated fadeIn" data-wow-delay="0.05s">
-    <span class="site-footer-text" data-i18n="footer.copyright">© 2026 Your Name. All rights reserved.</span>
+    <span class="site-footer-text" data-i18n="footer.copyright">© 2026 Hassan Ejaz. All rights reserved.</span>
     <div class="site-footer-controls">
         <button type="button" class="theme-toggle perf-mode-toggle" id="perf-mode-btn" data-tooltip="Is this site running too slow? Disable all the cool effects." data-i18n="footer.perfMode" data-i18n-tooltip="tooltip.perf" aria-keyshortcuts="Meta+Slash Control+Slash">performance mode</button>
         <span class="site-footer-text site-footer-text--theme" data-i18n="footer.selectTheme">select theme</span>

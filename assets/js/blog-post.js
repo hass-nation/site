@@ -394,7 +394,7 @@
     var coverImage = rawCover ? normalizeAssetSrc(rawCover) : "";
     var contentMd = stripForContent(markdown);
 
-    document.title = title + " | Your Name";
+    document.title = title + " | Hassan Ejaz";
     if (window.portfolioSeo && typeof window.portfolioSeo.applyArticle === "function") {
       window.portfolioSeo.applyArticle({
         slug: slug,
@@ -451,7 +451,7 @@
 
     var authorEl = document.getElementById("bp-author");
     if (authorEl) {
-      authorEl.innerHTML = '<a rel="author me" href="https://example.com/">Your Name</a>';
+      authorEl.innerHTML = '<a rel="author me" href="https://example.com/">Hassan Ejaz</a>';
       authorEl.hidden = false;
     }
 

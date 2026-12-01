@@ -41,7 +41,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "A Curated List",
     "type": "List",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2026",
     "description": "Short description of the first resource.",
     "link": "./blog/?post=2026-01-15-link-roundup",
@@ -54,7 +54,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Study Notes",
     "type": "Notes",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2025",
     "description": "Short description of the second resource.",
     "link": "https://github.com/your-username/notes",
@@ -67,7 +67,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "A Cheat Sheet",
     "type": "Cheat Sheet",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2024",
     "description": "Short description of the third resource.",
     "link": "https://github.com/your-username/cheat-sheet",
@@ -80,7 +80,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "A Typeface or Template",
     "type": "Template",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2023",
     "description": "Short description of the fourth resource.",
     "link": "https://github.com/your-username/template",
@@ -99,7 +99,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Une liste choisie",
     "type": "Liste",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2026",
     "description": "Brève description de la première ressource.",
     "link": "./blog/?post=2026-01-15-link-roundup",
@@ -112,7 +112,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Notes de cours",
     "type": "Notes",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2025",
     "description": "Brève description de la deuxième ressource.",
     "link": "https://github.com/your-username/notes",
@@ -125,7 +125,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Une fiche mémo",
     "type": "Fiche",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2024",
     "description": "Brève description de la troisième ressource.",
     "link": "https://github.com/your-username/cheat-sheet",
@@ -138,7 +138,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Une police ou un modèle",
     "type": "Modèle",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2023",
     "description": "Brève description de la quatrième ressource.",
     "link": "https://github.com/your-username/template",
@@ -157,7 +157,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "精选清单",
     "type": "清单",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2026",
     "description": "第一个资源的简短描述。",
     "link": "./blog/?post=2026-01-15-link-roundup",
@@ -170,7 +170,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "学习笔记",
     "type": "笔记",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2025",
     "description": "第二个资源的简短描述。",
     "link": "https://github.com/your-username/notes",
@@ -183,7 +183,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "速查表",
     "type": "速查表",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2024",
     "description": "第三个资源的简短描述。",
     "link": "https://github.com/your-username/cheat-sheet",
@@ -196,7 +196,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "字体或模板",
     "type": "模板",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2023",
     "description": "第四个资源的简短描述。",
     "link": "https://github.com/your-username/template",
@@ -215,7 +215,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "厳選リスト",
     "type": "リスト",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2026",
     "description": "最初のリソースの短い説明。",
     "link": "./blog/?post=2026-01-15-link-roundup",
@@ -228,7 +228,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "学習ノート",
     "type": "ノート",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2025",
     "description": "二つ目のリソースの短い説明。",
     "link": "https://github.com/your-username/notes",
@@ -241,7 +241,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "チートシート",
     "type": "チートシート",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2024",
     "description": "三つ目のリソースの短い説明。",
     "link": "https://github.com/your-username/cheat-sheet",
@@ -254,7 +254,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "書体またはテンプレート",
     "type": "テンプレート",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2023",
     "description": "四つ目のリソースの短い説明。",
     "link": "https://github.com/your-username/template",
@@ -273,7 +273,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Una lista curata",
     "type": "Lista",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2026",
     "description": "Breve descrizione della prima risorsa.",
     "link": "./blog/?post=2026-01-15-link-roundup",
@@ -286,7 +286,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Appunti di studio",
     "type": "Appunti",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2025",
     "description": "Breve descrizione della seconda risorsa.",
     "link": "https://github.com/your-username/notes",
@@ -299,7 +299,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Un cheat sheet",
     "type": "Cheat Sheet",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2024",
     "description": "Breve descrizione della terza risorsa.",
     "link": "https://github.com/your-username/cheat-sheet",
@@ -312,7 +312,7 @@ Usa i filtri qui sotto per restringere per tipo o tag.
   {
     "title": "Un font o un modello",
     "type": "Modello",
-    "source": "Your Name",
+    "source": "Hassan Ejaz",
     "year": "2023",
     "description": "Breve descrizione della quarta risorsa.",
     "link": "https://github.com/your-username/template",

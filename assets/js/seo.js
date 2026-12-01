@@ -40,87 +40,87 @@
   var PAGE_META = {
     home: {
       titleKey: "meta.title.home",
-      title: "Your Name — Your Job Title",
+      title: "Hassan Ejaz — Your Job Title",
       descriptionKey: "meta.description.home",
-      description: "Your Name is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
+      description: "Hassan Ejaz is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
       path: "/",
       type: "profile"
     },
     projects: {
       titleKey: "meta.title.projects",
-      title: "Projects — Your Name",
+      title: "Projects — Hassan Ejaz",
       descriptionKey: "meta.description.projects",
-      description: "Personal projects by Your Name: machine learning, NLP, quantitative finance, language-learning apps, and production software.",
+      description: "Personal projects by Hassan Ejaz: machine learning, NLP, quantitative finance, language-learning apps, and production software.",
       path: "/projects"
     },
     experience: {
       titleKey: "meta.title.experience",
-      title: "Experience — Your Name",
+      title: "Experience — Hassan Ejaz",
       descriptionKey: "meta.description.experience",
-      description: "Roles, employers and experience of Your Name.",
+      description: "Roles, employers and experience of Hassan Ejaz.",
       path: "/experience"
     },
     resources: {
       titleKey: "meta.title.resources",
-      title: "Resources — Your Name",
+      title: "Resources — Hassan Ejaz",
       descriptionKey: "meta.description.resources",
-      description: "Notes, cheat sheets, fonts, and other resources published by Your Name.",
+      description: "Notes, cheat sheets, fonts, and other resources published by Hassan Ejaz.",
       path: "/resources"
     },
     music: {
       titleKey: "meta.title.music",
-      title: "Music — Your Name",
+      title: "Music — Hassan Ejaz",
       descriptionKey: "meta.description.music",
-      description: "Piano compositions, transcriptions, and arrangements by Your Name.",
+      description: "Piano compositions, transcriptions, and arrangements by Hassan Ejaz.",
       path: "/music"
     },
     blog: {
       titleKey: "meta.title.blog",
-      title: "Blog — Your Name",
+      title: "Blog — Hassan Ejaz",
       descriptionKey: "meta.description.blog",
-      description: "Writing by Your Name on machine learning, quantitative finance, language, and design.",
+      description: "Writing by Hassan Ejaz on machine learning, quantitative finance, language, and design.",
       path: "/blog"
     },
     info: {
       titleKey: "meta.title.info",
-      title: "Info — Your Name",
+      title: "Info — Hassan Ejaz",
       descriptionKey: "meta.description.info",
-      description: "Social profiles and contact details for Your Name.",
+      description: "Social profiles and contact details for Hassan Ejaz.",
       path: "/info"
     },
     photography: {
       titleKey: "meta.title.photography",
-      title: "Photography — Your Name",
+      title: "Photography — Hassan Ejaz",
       descriptionKey: "meta.description.photography",
-      description: "Landscape, cityscape, and architecture photography by Your Name.",
+      description: "Landscape, cityscape, and architecture photography by Hassan Ejaz.",
       path: "/photography/"
     },
     releases: {
       titleKey: "meta.title.releases",
-      title: "Release notes — Your Name",
+      title: "Release notes — Hassan Ejaz",
       descriptionKey: "meta.description.releases",
       description: "Changelog and release history for example.com.",
       path: "/releases"
     },
     apps: {
       titleKey: "meta.title.apps",
-      title: "Apps — Your Name",
+      title: "Apps — Hassan Ejaz",
       descriptionKey: "meta.description.apps",
-      description: "Apps and tools built by Your Name.",
+      description: "Apps and tools built by Hassan Ejaz.",
       path: "/apps"
     },
     settings: {
       titleKey: "meta.title.settings",
-      title: "Settings — Your Name",
+      title: "Settings — Hassan Ejaz",
       descriptionKey: "meta.description.settings",
       description: "Site settings for example.com.",
       path: "/settings"
     },
     "textbook-project": {
       titleKey: "meta.title.textbook",
-      title: "Featured project — Your Name",
+      title: "Featured project — Hassan Ejaz",
       descriptionKey: "meta.description.textbook",
-      description: "A featured project by Your Name.",
+      description: "A featured project by Hassan Ejaz.",
       path: "/textbook-project"
     }
   };
@@ -199,7 +199,7 @@
     return {
       "@type": "Person",
       "@id": PERSON_ID,
-      "name": "Your Name",
+      "name": "Hassan Ejaz",
       "givenName": "Your",
       "familyName": "Name",
       "alternateName": ["your-username"],
@@ -208,9 +208,9 @@
         "@type": "ImageObject",
         "url": PROFILE_IMAGE,
         "contentUrl": PROFILE_IMAGE,
-        "caption": "Your Name"
+        "caption": "Hassan Ejaz"
       },
-      "description": "Your Name is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
+      "description": "Hassan Ejaz is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
       "jobTitle": "Your Job Title",
       "email": "mailto:hello@example.com",
       "worksFor": { "@type": "Organization", "name": "Your Company", "url": "https://example.com" },
@@ -234,7 +234,7 @@
           "@type": "ProfilePage",
           "@id": ORIGIN + "/#profile",
           "url": ORIGIN + "/",
-          "name": "Your Name",
+          "name": "Hassan Ejaz",
           "isPartOf": { "@id": WEBSITE_ID },
           "about": { "@id": PERSON_ID },
           "mainEntity": person,
@@ -244,7 +244,7 @@
           "@type": "WebSite",
           "@id": WEBSITE_ID,
           "url": ORIGIN + "/",
-          "name": "Your Name",
+          "name": "Hassan Ejaz",
           "alternateName": ["example.com"],
           "publisher": { "@id": PERSON_ID },
           "inLanguage": ["en-GB", "fr", "it", "ja", "zh"]
@@ -264,19 +264,19 @@
     if (title) document.title = title;
 
     ensureMeta('meta[name="description"]', { name: "description", content: description || "" });
-    ensureMeta('meta[name="author"]', { name: "author", content: "Your Name" });
+    ensureMeta('meta[name="author"]', { name: "author", content: "Hassan Ejaz" });
     ensureMeta('meta[name="robots"]', {
       name: "robots",
       content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     });
 
     ensureMeta('meta[property="og:type"]', { property: "og:type", content: type });
-    ensureMeta('meta[property="og:site_name"]', { property: "og:site_name", content: "Your Name" });
+    ensureMeta('meta[property="og:site_name"]', { property: "og:site_name", content: "Hassan Ejaz" });
     ensureMeta('meta[property="og:title"]', { property: "og:title", content: title || "" });
     ensureMeta('meta[property="og:description"]', { property: "og:description", content: description || "" });
     ensureMeta('meta[property="og:url"]', { property: "og:url", content: url });
     ensureMeta('meta[property="og:image"]', { property: "og:image", content: image });
-    ensureMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: "Your Name" });
+    ensureMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: "Hassan Ejaz" });
     ensureMeta('meta[property="og:locale"]', { property: "og:locale", content: loc.replace("-", "_") });
     ensureMeta('meta[property="profile:first_name"]', { property: "profile:first_name", content: "Your" });
     ensureMeta('meta[property="profile:last_name"]', { property: "profile:last_name", content: "Name" });
@@ -312,7 +312,7 @@
       ? "/blog/?post=" + encodeURIComponent(slug)
       : "/blog/?post=" + encodeURIComponent(slug);
     var url = absoluteUrl(path);
-    var title = (post.title || slug) + " | Your Name";
+    var title = (post.title || slug) + " | Hassan Ejaz";
     var description = post.summary || post.description || t("meta.description.blog", PAGE_META.blog.description);
     var image = post.coverImage || post.image
       ? absoluteUrl(String(post.coverImage || post.image).replace(/^\.\.\//, "/").replace(/^assets\//, "/assets/"))

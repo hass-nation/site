@@ -1,5 +1,5 @@
 /* TEAM */
-Name: Your Name
+Name: Hassan Ejaz
 Location: Your City, Your Country
 Site: https://example.com/
 Contact: hello@example.com
