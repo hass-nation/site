@@ -24,5 +24,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <ul>
 <li>v1.0.0 (2026-01-01 00:00): Initial release, created from the portfolio template.</li>
 <li data-commit="a7d1b5c">v1.0.1 (2026-12-01 11:47): Initial commit</li>
+<li data-commit="77109ae">v1.0.2 (2026-12-01 12:20): Replace name placeholder with Hassan Ejaz</li>
 </ul>
 </details>
