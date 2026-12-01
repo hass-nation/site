@@ -29,5 +29,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <li data-commit="c7a884f">v1.0.4 (2026-12-01 12:37): Fix portfolio metadata and remove template footer details</li>
 <li data-commit="fec5244">v1.0.5 (2026-12-01 12:42): Apply Comic Sans palette and fix GitHub Pages content paths</li>
 <li data-commit="0e10684">v1.0.6 (2026-12-01 12:45): Restore original homepage template layout and sections</li>
+<li data-commit="156c2af">v1.0.7 (2026-12-01 12:46): Remove Roosters Piri Piri from the portfolio and CV</li>
 </ul>
 </details>
