@@ -2,19 +2,19 @@
 
 ```language-content
 ::en
-I’m a Computer Science undergraduate at City St George’s, with experience in restaurant operations, student leadership, and building software.
+I’m a Computer Science undergraduate at City St George’s, with experience in student leadership and software development.
 
 ::fr
-I’m a Computer Science undergraduate at City St George’s, with experience in restaurant operations, student leadership, and building software.
+I’m a Computer Science undergraduate at City St George’s, with experience in student leadership and software development.
 
 ::zh
-I’m a Computer Science undergraduate at City St George’s, with experience in restaurant operations, student leadership, and building software.
+I’m a Computer Science undergraduate at City St George’s, with experience in student leadership and software development.
 
 ::ja
-I’m a Computer Science undergraduate at City St George’s, with experience in restaurant operations, student leadership, and building software.
+I’m a Computer Science undergraduate at City St George’s, with experience in student leadership and software development.
 
 ::it
-I’m a Computer Science undergraduate at City St George’s, with experience in restaurant operations, student leadership, and building software.
+I’m a Computer Science undergraduate at City St George’s, with experience in student leadership and software development.
 
 ```
 
@@ -23,12 +23,6 @@ I’m a Computer Science undergraduate at City St George’s, with experience in
 ```experience-data
 [
   {
-    "title": "Restaurant Manager",
-    "organization": "Roosters Piri Piri",
-    "year": "2023 — Present",
-    "description": "Manage day-to-day restaurant operations, support the team during service, and help maintain a reliable customer experience."
-  },
-  {
     "title": "BSc Computer Science",
     "organization": "City St George’s, University of London",
     "year": "2026 — 2029",
@@ -52,12 +46,6 @@ I’m a Computer Science undergraduate at City St George’s, with experience in
 ::fr
 ```experience-data
 [
-  {
-    "title": "Restaurant Manager",
-    "organization": "Roosters Piri Piri",
-    "year": "2023 — Present",
-    "description": "Manage day-to-day restaurant operations, support the team during service, and help maintain a reliable customer experience."
-  },
   {
     "title": "BSc Computer Science",
     "organization": "City St George’s, University of London",
@@ -83,12 +71,6 @@ I’m a Computer Science undergraduate at City St George’s, with experience in
 ```experience-data
 [
   {
-    "title": "Restaurant Manager",
-    "organization": "Roosters Piri Piri",
-    "year": "2023 — Present",
-    "description": "Manage day-to-day restaurant operations, support the team during service, and help maintain a reliable customer experience."
-  },
-  {
     "title": "BSc Computer Science",
     "organization": "City St George’s, University of London",
     "year": "2026 — 2029",
@@ -113,12 +95,6 @@ I’m a Computer Science undergraduate at City St George’s, with experience in
 ```experience-data
 [
   {
-    "title": "Restaurant Manager",
-    "organization": "Roosters Piri Piri",
-    "year": "2023 — Present",
-    "description": "Manage day-to-day restaurant operations, support the team during service, and help maintain a reliable customer experience."
-  },
-  {
     "title": "BSc Computer Science",
     "organization": "City St George’s, University of London",
     "year": "2026 — 2029",
@@ -142,12 +118,6 @@ I’m a Computer Science undergraduate at City St George’s, with experience in
 ::it
 ```experience-data
 [
-  {
-    "title": "Restaurant Manager",
-    "organization": "Roosters Piri Piri",
-    "year": "2023 — Present",
-    "description": "Manage day-to-day restaurant operations, support the team during service, and help maintain a reliable customer experience."
-  },
   {
     "title": "BSc Computer Science",
     "organization": "City St George’s, University of London",
