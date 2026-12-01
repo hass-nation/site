@@ -1,44 +1,33 @@
 # Hassan Ejaz
 
-> Your Job Title at Your Company. One or two sentences about your education and what you work on.
+> Computer Science undergraduate at City St George’s, University of London, building software and exploring quantitative finance, algorithms, and market microstructure.
 
-Hassan Ejaz is a short, factual description of who you are, where you are based and what you do. Keep it neutral and specific: this file is read by language models and search tools.
+Hassan Ejaz is a London-based first-year Computer Science student. His interests include quantitative finance, market microstructure, algorithms, and building useful software products.
 
-Official website: https://example.com/
-Email: hello@example.com
-
-## Identity
-
-- Canonical site: https://example.com/
-- GitHub: https://github.com/your-username
-- LinkedIn: https://www.linkedin.com/in/your-username
-- YouTube: https://www.youtube.com/@yourusername
-- Mastodon: https://mastodon.social/@your_username
-- X: https://x.com/yourusername
-- CV: https://example.com/cv/
-- Selected projects: https://example.com/portfolio/
-
-## Current role
-
-Your Job Title at Your Company (https://example.com), working across the technologies and domains you want to be known for.
+Official website: https://hass-nation.github.io/site/
+GitHub: https://github.com/hass-nation
+CV: https://hass-nation.github.io/site/cv/
+Selected projects: https://hass-nation.github.io/site/projects
 
 ## Education
 
-- Your University — Your Degree
-- Your School — Your Qualifications
+- City St George’s, University of London — BSc Computer Science (2026–2029)
 
 ## Selected work
 
-- Project One: a one-line description
-- Project Two: a one-line description
+- [LOB Lab](https://github.com/hass-nation/lob-lab): Python research laboratory for limit-order books, execution strategies, and market-data replay.
+- [PC Pet](https://github.com/hass-nation/GenCityFirstYearHack): student planner with tasks, calendar, focus features, and a virtual desktop companion.
+- Bookable by AI: early-stage project exploring restaurant discovery and booking through AI assistants.
+- Lornesse Research: independent quantitative finance research project.
+
+## Experience
+
+- Restaurant manager, Roosters Piri Piri (2023–present).
+- Head of Data Science Society (2024–2025).
 
 ## Site map
 
-- [Home](https://example.com/): biography and identity
-- [Projects](https://example.com/projects): personal and professional projects
-- [Experience](https://example.com/experience): roles and activities
-- [Blog](https://example.com/blog): writing
-- [Music](https://example.com/music): recordings and compositions
-- [Photography](https://example.com/photography/): gallery
-- [CV](https://example.com/cv/): curriculum vitae
-- [Info](https://example.com/info): canonical profile links
+- [Home](https://hass-nation.github.io/site/): background and current focus
+- [Projects](https://hass-nation.github.io/site/projects): selected software and research
+- [Experience](https://hass-nation.github.io/site/experience): work, education, and activities
+- [CV](https://hass-nation.github.io/site/cv/): curriculum vitae

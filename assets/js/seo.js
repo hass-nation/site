@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  var ORIGIN = "https://example.com";
+  var ORIGIN = "https://hass-nation.github.io/site";
   var PERSON_ID = ORIGIN + "/#person";
   var WEBSITE_ID = ORIGIN + "/#website";
   var OG_IMAGE = ORIGIN + "/assets/images/og-image.jpg";
@@ -10,29 +10,11 @@
   var JSONLD_SCRIPT_ID = "seo-graph-jsonld";
 
   var SAME_AS = [
-    "https://github.com/your-username",
-    "https://www.linkedin.com/in/your-username",
-    "https://www.youtube.com/@yourusername",
-    "https://x.com/yourusername",
-    "https://mastodon.social/@your_username",
-    "https://www.instagram.com/your.username",
-    "https://gitlab.com/your-username",
-    "https://www.kaggle.com/yourusername",
-    "https://soundcloud.com/your-username"
+    "https://github.com/hass-nation"
   ];
 
   var IDENTITY_HOSTS = [
-    { host: "github.com", path: /^\/your-username\/?$/ },
-    { host: "linkedin.com", path: /^\/in\/your-username\/?$/ },
-    { host: "youtube.com", path: /^\/@yourusername\/?$/ },
-    { host: "youtu.be", path: /./ },
-    { host: "x.com", path: /^\/yourusername\/?$/ },
-    { host: "twitter.com", path: /^\/yourusername\/?$/ },
-    { host: "mastodon.social", path: /^\/@your_username\/?$/ },
-    { host: "instagram.com", path: /^\/your\.username\/?$/ },
-    { host: "gitlab.com", path: /^\/your-username\/?$/ },
-    { host: "kaggle.com", path: /^\/yourusername\/?$/ },
-    { host: "soundcloud.com", path: /^\/your-username\/?$/ }
+    { host: "github.com", path: /^\/hass-nation\/?$/ }
   ];
 
   var current = { kind: "tab", tab: "home", article: null };
@@ -40,9 +22,9 @@
   var PAGE_META = {
     home: {
       titleKey: "meta.title.home",
-      title: "Hassan Ejaz — Your Job Title",
+      title: "Hassan Ejaz — Computer Science student",
       descriptionKey: "meta.description.home",
-      description: "Hassan Ejaz is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
+      description: "Hassan Ejaz is a Computer Science student at City St George’s, University of London, building software and exploring quantitative finance.",
       path: "/",
       type: "profile"
     },
@@ -99,7 +81,7 @@
       titleKey: "meta.title.releases",
       title: "Release notes — Hassan Ejaz",
       descriptionKey: "meta.description.releases",
-      description: "Changelog and release history for example.com.",
+      description: "Changelog and release history for Hassan Ejaz’s site.",
       path: "/releases"
     },
     apps: {
@@ -113,7 +95,7 @@
       titleKey: "meta.title.settings",
       title: "Settings — Hassan Ejaz",
       descriptionKey: "meta.description.settings",
-      description: "Site settings for example.com.",
+      description: "Site settings for Hassan Ejaz’s site.",
       path: "/settings"
     },
     "textbook-project": {
@@ -200,9 +182,9 @@
       "@type": "Person",
       "@id": PERSON_ID,
       "name": "Hassan Ejaz",
-      "givenName": "Your",
-      "familyName": "Name",
-      "alternateName": ["your-username"],
+      "givenName": "Hassan",
+      "familyName": "Ejaz",
+      "alternateName": ["hass-nation"],
       "url": ORIGIN + "/",
       "image": {
         "@type": "ImageObject",
@@ -210,14 +192,14 @@
         "contentUrl": PROFILE_IMAGE,
         "caption": "Hassan Ejaz"
       },
-      "description": "Hassan Ejaz is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
-      "jobTitle": "Your Job Title",
-      "email": "mailto:hello@example.com",
-      "worksFor": { "@type": "Organization", "name": "Your Company", "url": "https://example.com" },
+      "description": "Hassan Ejaz is a Computer Science student at City St George’s, University of London, building software and exploring quantitative finance.",
+      "jobTitle": "Computer Science undergraduate",
+      "email": ,
+      "worksFor": { "@type": "Organization", "name": "independent projects", "url": "https://hass-nation.github.io/site" },
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "Your University", "url": "https://example.com" }
+        { "@type": "CollegeOrUniversity", "name": "City St George’s, University of London", "url": "https://hass-nation.github.io/site" }
       ],
-      "knowsAbout": ["topic one", "topic two", "topic three"],
+      "knowsAbout": ["software engineering", "quantitative finance", "market microstructure", "algorithms", "data science"],
       "knowsLanguage": [
         { "@type": "Language", "name": "English", "alternateName": "en" }
       ],
@@ -245,7 +227,7 @@
           "@id": WEBSITE_ID,
           "url": ORIGIN + "/",
           "name": "Hassan Ejaz",
-          "alternateName": ["example.com"],
+          "alternateName": ["hass-nation.github.io/site"],
           "publisher": { "@id": PERSON_ID },
           "inLanguage": ["en-GB", "fr", "it", "ja", "zh"]
         }
@@ -282,8 +264,6 @@
     ensureMeta('meta[property="profile:last_name"]', { property: "profile:last_name", content: "Name" });
 
     ensureMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
-    ensureMeta('meta[name="twitter:site"]', { name: "twitter:site", content: "@yourusername" });
-    ensureMeta('meta[name="twitter:creator"]', { name: "twitter:creator", content: "@yourusername" });
     ensureMeta('meta[name="twitter:title"]', { name: "twitter:title", content: title || "" });
     ensureMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description || "" });
     ensureMeta('meta[name="twitter:image"]', { name: "twitter:image", content: image });

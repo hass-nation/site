@@ -15,14 +15,14 @@
 
   var STRINGS = {
     "meta.siteTitle": {
-      en: "Hassan Ejaz — Your Job Title",
+      en: "Hassan Ejaz — Computer Science Student",
       fr: "Hassan Ejaz — Votre titre",
       it: "Hassan Ejaz — Il tuo titolo",
       ja: "Hassan Ejaz — あなたの肩書き",
       zh: "Hassan Ejaz — 你的职位"
     },
     "meta.title.home": {
-      en: "Hassan Ejaz — Your Job Title",
+      en: "Hassan Ejaz — Computer Science Student",
       fr: "Hassan Ejaz — Votre titre",
       it: "Hassan Ejaz — Il tuo titolo",
       ja: "Hassan Ejaz — あなたの肩書き",
@@ -106,7 +106,7 @@
       zh: "精选项目 — Hassan Ejaz"
     },
     "meta.description.home": {
-      en: "Hassan Ejaz is a Your Job Title at Your Company. Add a short, searchable description of who you are and what you do here.",
+      en: "Hassan Ejaz is a Computer Science student at City St George’s, University of London, building software and exploring quantitative finance.",
       fr: "Hassan Ejaz est Votre titre chez Votre entreprise. Ajoutez ici une courte description de qui vous êtes et de ce que vous faites.",
       it: "Hassan Ejaz è Il tuo titolo presso La tua azienda. Aggiungi qui una breve descrizione di chi sei e di cosa fai.",
       ja: "Hassan Ejaz は Your Company の Your Job Title です。ここにあなたの自己紹介を短く書いてください。",
