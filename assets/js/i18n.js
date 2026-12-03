@@ -403,11 +403,11 @@
       zh: "通往我数字足迹的入口。"
     },
     "info.footer": {
-      en: "Pick a card, any card. If you want a swift response, your best bet is e-mail or WhatsApp.",
-      fr: "Choisissez une carte, n'importe laquelle. Pour une réponse rapide, le mieux reste l'e-mail ou WhatsApp.",
-      it: "Pesca una carta, una qualsiasi. Se vuoi una risposta veloce, la scommessa migliore è e-mail o WhatsApp.",
-      ja: "どれでも好きなカードを選んでください。早く返事が欲しいなら、メールか WhatsApp が一番です。",
-      zh: "随便抽一张卡片。若想尽快得到回复，最好发邮件或 WhatsApp。"
+      en: "LinkedIn is the quickest way to reach me.",
+      fr: "LinkedIn est le moyen le plus rapide de me joindre.",
+      it: "LinkedIn è il modo più rapido per contattarmi.",
+      ja: "LinkedIn が一番早い連絡方法です。",
+      zh: "LinkedIn 是最快的联系方式。"
     },
     "info.identity": { en: "identity", fr: "identité", it: "identità", ja: "アイデンティティ", zh: "身份" },
     "info.socials": { en: "socials", fr: "réseaux", it: "social", ja: "ソーシャル", zh: "社交" },
