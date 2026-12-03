@@ -451,7 +451,7 @@
 
     var authorEl = document.getElementById("bp-author");
     if (authorEl) {
-      authorEl.innerHTML = '<a rel="author me" href="https://example.com/">Hassan Ejaz</a>';
+      authorEl.innerHTML = '<a rel="author me" href="' + SITE_ROOT + '">Hassan Ejaz</a>';
       authorEl.hidden = false;
     }
 
