@@ -70,13 +70,6 @@
       description: "Social profiles and contact details for Hassan Ejaz.",
       path: "/info"
     },
-    photography: {
-      titleKey: "meta.title.photography",
-      title: "Photography — Hassan Ejaz",
-      descriptionKey: "meta.description.photography",
-      description: "Landscape, cityscape, and architecture photography by Hassan Ejaz.",
-      path: "/photography/"
-    },
     releases: {
       titleKey: "meta.title.releases",
       title: "Release notes — Hassan Ejaz",

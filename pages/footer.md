@@ -74,7 +74,6 @@
                 <a class="footer-link" href="./resources" data-i18n="footer.resources">Resources</a>
                 <a class="footer-link" href="./music" data-i18n="footer.music">Music</a>
                 <a class="footer-link" href="./blog" data-i18n="footer.blog">Blog</a>
-                <a class="footer-link" href="./photography" data-i18n="footer.photography">Photography</a>
             </nav>
         </details>
     </div>

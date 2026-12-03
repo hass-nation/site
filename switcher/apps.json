@@ -1,34 +1,27 @@
 {
   "title": "My Apps",
-  "home": "https://example.com/apps",
+  "home": "https://hass-nation.github.io/site/",
   "apps": [
     {
       "id": "portfolio",
       "name": "Portfolio",
-      "href": "https://example.com",
+      "href": "https://hass-nation.github.io/site/",
       "icon": "portfolio.png",
-      "description": "my personal site — projects, writing, music, and more."
+      "description": "projects, writing and the CV."
     },
     {
-      "id": "app-one",
-      "name": "App One",
-      "href": "https://app-one.example.com",
+      "id": "shortcuts",
+      "name": "Shortcuts Hub",
+      "href": "https://hass-nation.github.io/keyboard-shortcuts-hub/",
       "icon": "app-one.png",
-      "description": "a one-line description of your first app."
+      "description": "searchable shortcuts for six apps."
     },
     {
-      "id": "app-two",
-      "name": "App Two",
-      "href": "https://app-two.example.com",
+      "id": "iban",
+      "name": "IBAN API",
+      "href": "https://github.com/hass-nation/iban-api",
       "icon": "app-two.png",
-      "description": "a one-line description of your second app."
-    },
-    {
-      "id": "app-three",
-      "name": "App Three",
-      "href": "https://app-three.example.com",
-      "icon": "app-three.png",
-      "description": "a one-line description of your third app."
+      "description": "IBAN validation for 64 countries."
     }
   ]
 }

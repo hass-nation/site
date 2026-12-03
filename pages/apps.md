@@ -2,48 +2,41 @@
 
 ```language-content
 ::en
-The grid below is the local copy of the launcher. The source of truth is [`/switcher/apps.json`](/switcher/apps.json) — add an app there (and its icon under `/switcher/icons/`) and it appears in the apps popover too.
+Small things I have built. They all run in a browser.
 
 ::fr
-La grille ci-dessous est la copie locale du lanceur. La source de vérité est [`/switcher/apps.json`](/switcher/apps.json) — ajoutez-y une app (et son icône sous `/switcher/icons/`) et elle apparaît aussi dans le menu des apps.
+De petites choses que j'ai construites. Tout fonctionne dans un navigateur.
 
 ::zh
-下方网格是启动器的本地副本。真实数据源是 [`/switcher/apps.json`](/switcher/apps.json)——在那里添加应用（图标放在 `/switcher/icons/`），它也会出现在应用弹出菜单中。
+我做的小东西，都能在浏览器里运行。
 
 ::ja
-下のグリッドはランチャーのローカルコピーです。正本は [`/switcher/apps.json`](/switcher/apps.json) です。そこにアプリ（と `/switcher/icons/` のアイコン）を追加すると、アプリのポップオーバーにも表示されます。
+作った小さなものです。どれもブラウザで動きます。
 
 ::it
-La griglia sotto è la copia locale del launcher. La fonte di verità è [`/switcher/apps.json`](/switcher/apps.json) — aggiungi un'app lì (e l'icona in `/switcher/icons/`) e compare anche nel popover delle app.
+Piccole cose che ho costruito. Girano tutte nel browser.
 
 ```
 
 <div class="ios-app-grid">
-  <a class="ios-app" href="https://example.com" aria-label="Portfolio" data-tooltip="my personal site — projects, writing, music, and more." target="_blank">
+  <a class="ios-app" href="https://hass-nation.github.io/site/" aria-label="Portfolio" data-tooltip="projects, writing and the CV." target="_blank">
     <div class="ios-app-icon">
       <img src="/switcher/icons/portfolio.png" alt="Portfolio"/>
     </div>
     <span class="ios-app-label">Portfolio</span>
   </a>
 
-  <a class="ios-app" href="https://app-one.example.com" aria-label="App One" data-tooltip="a one-line description of your first app." target="_blank">
+  <a class="ios-app" href="https://hass-nation.github.io/keyboard-shortcuts-hub/" aria-label="Keyboard Shortcuts Hub" data-tooltip="searchable shortcuts for six apps." target="_blank">
     <div class="ios-app-icon">
-      <img src="/switcher/icons/app-one.png" alt="App One"/>
+      <img src="/switcher/icons/app-one.png" alt="Keyboard Shortcuts Hub"/>
     </div>
-    <span class="ios-app-label">App One</span>
+    <span class="ios-app-label">Shortcuts Hub</span>
   </a>
 
-  <a class="ios-app" href="https://app-two.example.com" aria-label="App Two" data-tooltip="a one-line description of your second app." target="_blank">
+  <a class="ios-app" href="https://github.com/hass-nation/iban-api" aria-label="IBAN API" data-tooltip="IBAN validation for 64 countries." target="_blank">
     <div class="ios-app-icon">
-      <img src="/switcher/icons/app-two.png" alt="App Two"/>
+      <img src="/switcher/icons/app-two.png" alt="IBAN API"/>
     </div>
-    <span class="ios-app-label">App Two</span>
-  </a>
-
-  <a class="ios-app" href="https://app-three.example.com" aria-label="App Three" data-tooltip="a one-line description of your third app." target="_blank">
-    <div class="ios-app-icon">
-      <img src="/switcher/icons/app-three.png" alt="App Three"/>
-    </div>
-    <span class="ios-app-label">App Three</span>
+    <span class="ios-app-label">IBAN API</span>
   </a>
 </div>

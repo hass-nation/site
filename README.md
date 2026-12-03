@@ -2,7 +2,7 @@
 
 Source for my personal site and CV — **<https://hass-nation.github.io/site/>**
 
-A multilingual, markdown-driven personal site: home, projects, experience, resources, blog, photography, a standalone CV and a portfolio, an apps launcher, light/dark themes, video and bubble backgrounds, and a settings page. It is a static site — no build step beyond two small index generators — and deploys as-is to GitHub Pages.
+A multilingual, markdown-driven personal site: home, projects, experience, resources, blog, a standalone CV and a portfolio, an apps launcher, light/dark themes, video and bubble backgrounds, and a settings page. It is a static site — no build step beyond two small index generators — and deploys as-is to GitHub Pages.
 
 Every page ships in **English, French, Italian, Japanese and Mandarin Chinese**, with a language switcher in the header.
 
@@ -19,10 +19,9 @@ Open <http://localhost:5500>. Do not open `index.html` via `file://`: the pages 
 
 | What | Where |
 | --- | --- |
-| Page content (all five languages) | `pages/*.md`: `home`, `projects`, `experience`, `resources`, `music`, `blog`, `info`, `apps`, `textbook-project`, `releases`, `footer`, `settings`, `404`, `demo` |
+| Page content (all five languages) | `pages/*.md`: `home`, `projects`, `experience`, `resources`, `music`, `blog`, `info`, `apps`, `releases`, `footer`, `settings`, `404` |
 | Blog posts | `posts/YYYY-MM-DD-slug.md`; run `npm run build` to refresh `posts/index.json` |
 | Music entries | `music/YYYY-MM-DD-slug.md`, audio in `assets/audio/`, scores in `music/scores/` |
-| Photography | `photos/` plus `photos/index.json` (caption, description, tags, coordinates); intro text in `photography/photography.md` |
 | Apps launcher | `switcher/apps.json` and `switcher/icons/` |
 | UI strings, page titles and meta descriptions | `assets/js/i18n.js` |
 | SEO, JSON-LD, Open Graph | `index.html` `<head>` and `assets/js/seo.js` |
@@ -32,7 +31,7 @@ Open <http://localhost:5500>. Do not open `index.html` via `file://`: the pages 
 
 ### The markdown dialect
 
-Pages are plain markdown plus a few fenced blocks. `pages/demo.md` (served at `/demo`) shows all of them live. The important ones:
+Pages are plain markdown plus a few fenced blocks. The important ones:
 
 - ```` ```language-content ```` with `::en`, `::fr`, `::zh`, `::ja`, `::it` sections: per-language content. Add `hide` to omit the language pill.
 - ```` ```projects-data ````, ```` ```experience-data ````, ```` ```resources-data ````: JSON arrays rendered as filterable cards.
