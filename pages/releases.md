@@ -31,5 +31,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <li data-commit="0e10684">v1.0.6 (2026-12-01 12:45): Restore original homepage template layout and sections</li>
 <li data-commit="156c2af">v1.0.7 (2026-12-01 12:46): Remove Roosters Piri Piri from the portfolio and CV</li>
 <li data-commit="5d2af97">v1.0.8 (2026-12-03 04:55): docs: README for the live site</li>
+<li data-commit="16162c1">v1.0.9 (2026-12-03 05:03): content: replace CV template placeholders with real details</li>
 </ul>
 </details>
