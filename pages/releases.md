@@ -33,5 +33,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <li data-commit="5d2af97">v1.0.8 (2026-12-03 04:55): docs: README for the live site</li>
 <li data-commit="16162c1">v1.0.9 (2026-12-03 05:03): content: replace CV template placeholders with real details</li>
 <li data-commit="ae21a9d">v1.0.10 (2026-12-03 05:15): content: replace skills page template instructions</li>
+<li data-commit="a291230">v1.0.11 (2026-12-03 05:25): content: contact wording</li>
 </ul>
 </details>
