@@ -35,5 +35,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <li data-commit="ae21a9d">v1.0.10 (2026-12-03 05:15): content: replace skills page template instructions</li>
 <li data-commit="a291230">v1.0.11 (2026-12-03 05:25): content: contact wording</li>
 <li data-commit="1fff45a">v1.0.12 (2026-12-03 05:36): Replace the remaining template content</li>
+<li data-commit="8eb2655">v1.0.13 (2026-12-03 05:41): Load the app icons from the site root</li>
 </ul>
 </details>
