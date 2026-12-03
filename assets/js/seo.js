@@ -187,7 +187,6 @@
       },
       "description": "Hassan Ejaz is a Computer Science student at City St George’s, University of London, building software and exploring quantitative finance.",
       "jobTitle": "Computer Science undergraduate",
-      "email": ,
       "worksFor": { "@type": "Organization", "name": "independent projects", "url": "https://hass-nation.github.io/site" },
       "alumniOf": [
         { "@type": "CollegeOrUniversity", "name": "City St George’s, University of London", "url": "https://hass-nation.github.io/site" }
