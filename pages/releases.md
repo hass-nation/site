@@ -37,5 +37,6 @@ Tutti gli orari sono in UTC (GMT+0). I numeri di versione seguono v{major}.{mino
 <li data-commit="1fff45a">v1.0.12 (2026-12-03 05:36): Replace the remaining template content</li>
 <li data-commit="8eb2655">v1.0.13 (2026-12-03 05:41): Load the app icons from the site root</li>
 <li data-commit="ac045c5">v1.0.14 (2026-12-03 05:45): Drop the dead external sprite sheets</li>
+<li data-commit="9f854ec">v1.0.15 (2026-12-03 05:46): Resolve blog post URLs from the repository root</li>
 </ul>
 </details>
