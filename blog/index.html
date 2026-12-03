@@ -53,7 +53,12 @@
             document.documentElement.setAttribute("data-animations", "on");
           }
         } catch (_) {}
-        window.__SITE_ROOT__ = "/";
+        // On GitHub Pages the site lives under /<repo>/, not at the origin root.
+        (function () {
+          var segs = (window.location.pathname || "/").split("/").filter(Boolean);
+          var gh = /\.github\.io$/i.test(window.location.hostname || "");
+          window.__SITE_ROOT__ = gh && segs.length > 0 ? "/" + segs[0] + "/" : "/";
+        })();
         try {
           var supported = /^(en|fr|it|ja|zh)$/;
           var lang = "";
