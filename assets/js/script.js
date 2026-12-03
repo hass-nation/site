@@ -6186,20 +6186,7 @@ function createAnimalSprite(source, frameSpeed = 7) {
 }
 
 const animals = [
-  {
-    node: createAnimalSprite("https://www.parthiv.co.uk/Black_grouse_Flight.png", 5),
-    x: -100,
-    speed: 1.1,
-    direction: 1,
-    row: 2
-  },
-  {
-    node: createAnimalSprite("https://www.parthiv.co.uk/Fox_walk.png", 8),
-    x: 220,
-    speed: 0.8,
-    direction: 1,
-    row: 2
-  }
+  // No sprite sheets are shipped with the site, so nothing is hotlinked here.
 ];
 
 animals.forEach((animal) => {
