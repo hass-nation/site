@@ -70,13 +70,6 @@
       ja: "情報 — Hassan Ejaz",
       zh: "信息 — Hassan Ejaz"
     },
-    "meta.title.photography": {
-      en: "Photography — Hassan Ejaz",
-      fr: "Photographie — Hassan Ejaz",
-      it: "Fotografia — Hassan Ejaz",
-      ja: "写真 — Hassan Ejaz",
-      zh: "摄影 — Hassan Ejaz"
-    },
     "meta.title.releases": {
       en: "Release notes — Hassan Ejaz",
       fr: "Notes de version — Hassan Ejaz",
@@ -154,13 +147,6 @@
       ja: "Hassan Ejaz のプロフィールと連絡先。",
       zh: "Hassan Ejaz 的社交档案与联系方式。"
     },
-    "meta.description.photography": {
-      en: "Photography by Hassan Ejaz.",
-      fr: "Photographies de Hassan Ejaz.",
-      it: "Fotografie di Hassan Ejaz.",
-      ja: "Hassan Ejaz の写真。",
-      zh: "Hassan Ejaz 的摄影作品。"
-    },
     "meta.description.releases": {
       en: "Changelog and release history for this site.",
       fr: "Journal des versions de ce site.",
@@ -202,7 +188,6 @@
     "nav.resources": { en: "resources", fr: "ressources", it: "risorse", ja: "リソース", zh: "资源" },
     "nav.music": { en: "music", fr: "musique", it: "musica", ja: "音楽", zh: "音乐" },
     "nav.blog": { en: "blog", fr: "blog", it: "blog", ja: "ブログ", zh: "博客" },
-    "nav.photography": { en: "photography", fr: "photographie", it: "fotografia", ja: "写真", zh: "摄影" },
     "nav.getCv": { en: "get cv", fr: "télécharger le CV", it: "scarica il CV", ja: "CVを入手", zh: "获取简历" },
 
     "title.home": {
@@ -391,7 +376,6 @@
     "footer.resources": { en: "Resources", fr: "Ressources", it: "Risorse", ja: "リソース", zh: "资源" },
     "footer.music": { en: "Music", fr: "Musique", it: "Musica", ja: "音楽", zh: "音乐" },
     "footer.blog": { en: "Blog", fr: "Blog", it: "Blog", ja: "ブログ", zh: "博客" },
-    "footer.photography": { en: "Photography", fr: "Photographie", it: "Fotografia", ja: "写真", zh: "摄影" },
     "footer.counterUnavailable": { en: "counter unavailable", fr: "compteur indisponible", it: "contatore non disponibile", ja: "カウンター利用不可", zh: "计数器不可用" },
     "footer.visitorCount": { en: "Visitor count", fr: "Nombre de visiteurs", it: "Conteggio visitatori", ja: "訪問者数", zh: "访问次数" },
 
