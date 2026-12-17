@@ -1,6 +1,0 @@
-Name: Hassan Ejaz
-Site: https://hass-nation.github.io/site/
-Focus: Computer science, quantitative finance, algorithms, market microstructure
-Education: BSc Computer Science, City St George’s, University of London (2026–2029)
-GitHub: https://github.com/hass-nation
-Components: GitHub Pages
