@@ -1,472 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <title>Hassan Ejaz — CV</title>
-    <meta name="description" content="Hassan Ejaz's curriculum vitae: Computer Science undergraduate at City St George’s, University of London." />
-    <meta name="author" content="Hassan Ejaz" />
-    <link rel="canonical" href="https://hass-nation.github.io/site/cv/" />
-    <link rel="author" href="https://hass-nation.github.io/site/" />
-    <link rel="me" href="https://github.com/hass-nation" />
-    <link rel="me" href="https://www.linkedin.com/in/hass-nation" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Hassan Ejaz</title>
+<meta name="description" content="CV of Hassan Ejaz, Computer Science student at City St George's, University of London.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2") format("woff2"); font-display: swap; }
+  :root { --ink: #1b1a17; --mute: #6b665c; --acc: #b5651d; --line: #e3ded4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f3ec; color: var(--ink); font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .bar { max-width: 820px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; font-size: 14px; }
+  .bar a, .bar button { color: var(--mute); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: none; padding: 0; }
+  .bar a:hover, .bar button:hover { color: var(--ink); }
+  .page { max-width: 820px; margin: 0 auto 60px; background: #fff; padding: 56px 64px; box-shadow: 0 10px 40px -20px #0003; }
+  h1 { font: 400 52px/1 "Instrument Serif", Georgia, serif; margin: 0 0 8px; }
+  .meta { color: var(--mute); margin: 0; }
+  .meta a { color: var(--ink); }
+  h2 { font: 600 12px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin-bottom: 14px; }
+  .item b { font-weight: 600; }
+  .item time { color: var(--mute); font-size: 13px; white-space: nowrap; }
+  .item p { grid-column: 1 / -1; margin: 2px 0 0; color: #3a3832; }
+  ul { margin: 0; padding-left: 18px; } li { margin-bottom: 4px; }
+  a { color: var(--acc); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  @media (max-width: 640px) { .page { padding: 32px 22px; } .two { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .bar { display: none; }
+    .page { box-shadow: none; padding: 0; margin: 0; max-width: none; }
+    a { color: inherit; text-decoration: none; }
+    @page { margin: 16mm 16mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><a href="../">← hass-nation.github.io/site</a><button onclick="print()">Save as PDF ↓</button></div>
+<article class="page">
+  <h1>Hassan Ejaz</h1>
+  <p class="meta">Computer Science student · London, UK</p>
+  <p class="meta"><a href="https://hass-nation.github.io/site/">hass-nation.github.io/site</a> · <a href="https://github.com/hass-nation">github.com/hass-nation</a> · <a href="https://www.linkedin.com/in/hass-nation">linkedin.com/in/hass-nation</a></p>
 
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Hassan Ejaz" />
-    <meta property="og:title" content="Hassan Ejaz — CV" />
-    <meta property="og:description" content="BSc Computer Science · City St George’s, University of London." />
-    <meta property="og:url" content="https://hass-nation.github.io/site/cv/" />
-    <meta property="og:image" content="https://hass-nation.github.io/site/assets/images/og-image.jpg" />
-    <meta property="profile:first_name" content="Hassan" />
-    <meta property="profile:last_name" content="Ejaz" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://hass-nation.github.io/site/#person",
-      "name": "Hassan Ejaz",
-      "url": "https://hass-nation.github.io/site/",
-      "image": "https://hass-nation.github.io/site/assets/images/profile.png",
-      "jobTitle": "Computer Science undergraduate",
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "City St George’s, University of London" }
-      ],
-      "sameAs": [
-        "https://github.com/hass-nation",
-        "https://www.linkedin.com/in/hass-nation"
-      ]
-    }
-    </script>
+  <h2>Education</h2>
+  <div class="item"><b>City St George's, University of London</b><time>2026 – 2029</time><p>BSc Computer Science</p></div>
+  <div class="item"><b>A-levels</b><time>2024 – 2026</time><p>Mathematics, Further Mathematics, Physics, Computer Science</p></div>
 
-    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
-    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cmu/CMUSansSerif-Regular.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cmu/CMUSansSerif-Bold.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces/Fraunces-latin.woff2" crossorigin />
-    <script>
-      /* Flagged before first paint so the reveal states never flash. If the
-         interaction script fails to load, drop the flag and show everything. */
-      document.documentElement.className = "js";
-      setTimeout(function () {
-        if (!window.__cvReady) document.documentElement.className = "";
-      }, 3000);
-    </script>
-    <link rel="stylesheet" href="style.css?v=20261201-comic" />
-  </head>
+  <h2>Leadership</h2>
+  <div class="item"><b>Head of Data Science Society</b><time>Jun – Dec 2025</time><p>Ran the society through the autumn term and took the team to seven student hackathons.</p></div>
 
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
+  <h2>Projects</h2>
+  <div class="item"><b><a href="https://github.com/hass-nation/lob-lab">LOB Lab</a></b><time>Jan 2026 – present</time><p>Limit-order-book lab in Python: exact-decimal matching engine with price-time priority, deterministic replay, execution analytics, Gymnasium environment for execution agents. Tested in CI.</p></div>
+  <div class="item"><b><a href="https://github.com/hass-nation/agentic-rag-and-automated-eval-sys">Document Intelligence Agent</a></b><time></time><p>Question answering over table-heavy filings. Hybrid dense and BM25 retrieval, cross-encoder reranking, bounded self-correction, citations checked against retrieved pages, ablation benchmark. LangGraph, Qdrant, FastAPI.</p></div>
+  <div class="item"><b><a href="https://github.com/hass-nation/keystone-agent">Keystone</a></b><time></time><p>Staged agent harness (survey, plan, build, verify, repair) for a long-horizon engineering benchmark.</p></div>
+  <div class="item"><b><a href="https://github.com/hass-nation/hadwiger-nelson-progress">Hadwiger–Nelson</a></b><time></time><p>509-vertex, 2,241-edge unit-distance graph with exact geometry, a DRAT proof it is not 4-colourable, and a 5-colouring.</p></div>
+  <div class="item"><b><a href="https://github.com/hass-nation/latch-protocol">Latch</a></b><time></time><p>Fixed-term collateralised ADA lending on Cardano. Aiken contracts, MeshJS front end.</p></div>
+  <div class="item"><b>CASMI 2026</b><time>2026</time><p>Molecule identification from mass spectra with no pretrained weights. 0.803 MRR on same-library references, 0.597 with the library held out.</p></div>
+  <div class="item"><b>Lornesse Research</b><time>2026 – present</time><p>Independent quant research: nine studies with baselines declared before each run, including a frozen forward test.</p></div>
 
-    <nav class="floating-nav" aria-label="Site">
-      <a class="pill" href="../">&#8592;&nbsp;home</a>
-      <a class="pill" href="../portfolio/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.21-.64-1.67-.08-.09-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9Zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11Zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7Zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7Zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5Z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3Zm13.71-9.37-1.34-1.34a1.01 1.01 0 0 0-1.42 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.03 0-1.41Z"/></svg>portfolio</a>
-      <a class="pill" href="../assets/documents/cv_latest.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 7V3.5L18.5 9H13ZM8 13h1.5a1.75 1.75 0 0 1 0 3.5H8.7V18H8v-5Zm.7 2.8h.8a1.05 1.05 0 0 0 0-2.1h-.8v2.1Zm3.3-2.8h1.9c.94 0 1.7.76 1.7 1.7v1.6c0 .94-.76 1.7-1.7 1.7H12v-5Zm.7 4.3h1.2c.55 0 1-.45 1-1v-1.6c0-.55-.45-1-1-1h-1.2v3.6Zm4.3-4.3H19v.7h-1.3v1.3H19v.7h-1.3V18h-.7v-5Z"/></svg>cv&nbsp;pdf</a>
-    </nav>
+  <h2>Awards and hackathons</h2>
+  <ul>
+    <li>2nd place, IEEE Hackathon at City St George's, Nov 2026 (ProofLingo)</li>
+    <li>Gold, UKMT Senior Mathematical Challenge, 2026</li>
+    <li>Gold, BPhO Senior Physics Challenge, 2026</li>
+    <li>Other builds: Second Opinion (NERDCONF), PC Pet (Gen City First Year Hack)</li>
+  </ul>
 
-    <main class="sheet" id="sheet">
-
-      <!-- ═══════════════ MASTHEAD ═══════════════════════════════ -->
-      <header class="chapter chapter--masthead sparkle">
-        <div class="mark" data-depth="20" data-drift="-5" data-spin="1.1" aria-hidden="true">
-          <img src="../assets/images/cv/mark.png" alt="" width="360" height="318" fetchpriority="high" />
-        </div>
-
-        <p class="hanzi reveal" data-delay="0" lang="zh-Hans">你的名字</p>
-        <h1 class="name reveal" data-delay="70">Hassan Ejaz</h1>
-        <p class="tagline reveal" data-delay="150">BSc Computer Science <span class="dot">・</span>City St George’s, University of London</p>
-        <p class="whereabouts reveal" data-delay="220">
-          London, <span class="flag" role="img" aria-label="United Kingdom">&#127468;&#127463;</span> United Kingdom |
-          <a href="../"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8ZM12 4.04c.63.91 1.44 2.3 1.9 3.96h-3.8c.46-1.66 1.27-3.05 1.9-3.96ZM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.9 16.9 0 0 0 0 4H4.26Zm.84 2h2.95c.33 1.3.79 2.5 1.38 3.56A8.03 8.03 0 0 1 5.1 16Zm2.95-8H5.1a8.03 8.03 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.63-.91-1.44-2.3-1.9-3.96h3.8c-.46 1.66-1.27 3.05-1.9 3.96ZM14.34 14H9.66a14.8 14.8 0 0 1 0-4h4.68a14.8 14.8 0 0 1 0 4Zm.23 5.56c.59-1.06 1.05-2.26 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.9 16.9 0 0 0 0-4h3.38a8.1 8.1 0 0 1 0 4h-3.38Z"/></svg>Portfolio</a> <span class="dot">・</span>
-          <a href="https://www.linkedin.com/in/hass-nation" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0ZM7.12 20.45H3.56V9h3.56v11.45ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm15.11 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28Z"/></svg>LinkedIn</a> <span class="dot">・</span>
-          <a href="https://github.com/hass-nation" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12a12 12 0 0 0 8.21 11.39c.6.11.79-.26.79-.58v-2.23c-3.34.73-4.04-1.41-4.04-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.38.82 1.1.82 2.22v3.3c0 .31.19.69.8.57A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>GH</a> <span class="dot">・</span>
-          <a href="./references/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 7V3.5L18.5 9H13ZM8 13h8v2H8v-2Zm0 4h8v2H8v-2Zm0-8h3v2H8V9Z"/></svg><b>References</b></a>
-        </p>
-        <p class="contact reveal" data-delay="290">
-          
-          
-        </p>
-        <p class="standfirst reveal" data-delay="360">Computer Science undergraduate at City St George’s, University of London, with student leadership and software development experience.</p>
-      </header>
-
-      <!-- ═══════════ THE REST OF THE FILE ═══════════════════════ -->
-      <nav class="chapter chapter--index" id="pages" aria-labelledby="h-pages">
-        <div class="head-row">
-          <h2 class="rule-head" id="h-pages"><span class="cap">S</span>ummary</h2>
-        </div>
-        <p class="index-lede">Everything a single page had to compress. Click a card to read the summary here; follow it through for the whole page.</p>
-        <ul class="page-grid">
-          <li>
-            <a class="page-card page-card--portfolio" href="../portfolio/">
-              <span class="embers" aria-hidden="true">
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              <i class="ember"></i>
-              </span>
-              <span class="page-card-kicker">01</span>
-              <span class="page-card-title">Portfolio</span>
-              <span class="page-card-note">The fullest picture: the same work at length, with screenshots and write-ups.</span>
-              <span class="page-card-path">/portfolio/</span>
-            </a>
-          </li>
-          <li>
-            <a class="page-card" href="./awards/" data-sheet-target="s-awards" data-sheet-title="Awards, Activities &amp; Commendations">
-              <span class="page-card-kicker">02</span>
-              <span class="page-card-title">Awards &amp; Activities</span>
-              <span class="page-card-note">Hackathons and awards, including a 2nd place at the IEEE Hackathon (2026).</span>
-              <span class="page-card-path">/cv/awards/</span>
-            </a>
-          </li>
-          <li>
-            <a class="page-card" href="./skills/" data-sheet-target="s-skills" data-sheet-title="Skills &amp; Interests">
-              <span class="page-card-kicker">03</span>
-              <span class="page-card-title">Skills &amp; Interests</span>
-              <span class="page-card-note">Programming, data and cloud platforms, and the interests around them.</span>
-              <span class="page-card-path">/cv/skills/</span>
-            </a>
-          </li>
-          <li>
-            <a class="page-card" href="./languages/" data-sheet-target="s-languages" data-sheet-title="Languages">
-              <span class="page-card-kicker">04</span>
-              <span class="page-card-title">Languages</span>
-              <span class="page-card-note">Languages across proficiency tiers, from native to beginner.</span>
-              <span class="page-card-path">/cv/languages/</span>
-            </a>
-          </li>
-          <li>
-            <a class="page-card" href="./references/" data-sheet-target="s-references" data-sheet-title="References">
-              <span class="page-card-kicker">05</span>
-              <span class="page-card-title">References</span>
-              <span class="page-card-note">Available on request &#8212; who can speak for the work, and how to get in touch.</span>
-              <span class="page-card-path">/cv/references/</span>
-            </a>
-          </li>
-          <li>
-            <a class="page-card" href="../?tab=projects" data-sheet-target="s-projects" data-sheet-title="Work &amp; Projects">
-              <span class="page-card-kicker">06</span>
-              <span class="page-card-title">Work &amp; Projects</span>
-              <span class="page-card-note">The builds behind the bullets &#8212; and the write-ups.</span>
-              <span class="page-card-path">/?tab=projects</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-            <!-- ═══════════════ EDUCATION ══════════════════════════════ -->
-      <section class="chapter" id="education" aria-labelledby="h-education">
-        <div class="mark" data-depth="26" data-drift="9" data-spin="-1.3" style="--x: 68; --y: 10; --w: 190" aria-hidden="true">
-          <img src="../assets/images/cv/university.png" alt="" width="360" height="300" loading="lazy" />
-        </div>
-
-        <div class="head-row">
-
-          <h2 class="rule-head" id="h-education"><span class="cap">E</span>ducation</h2>
-
-          <button class="head-open" type="button" data-sheet-target="s-education" data-sheet-title="Education" aria-label="Open the Education summary">Summary&nbsp;(+)</button>
-
-        </div>
-        <article class="entry" data-sheet-target="s-edu-uni" data-sheet-title="City St George’s, University of London">
-          <div class="entry-row">
-            <h3 class="entry-title">City St George’s, University of London<a href="https://hass-nation.github.io/site" aria-label="City St George’s, University of London"><img class="crest" src="../assets/images/cv/university.png" alt="" style="--ch: 9.56" width="360" height="300" loading="lazy" /></a></h3>
-            <p class="entry-date">2026 &#8211; 2029</p>
-          </div>
-          <div class="entry-row">
-            <p class="entry-role">BSc Computer Science</p>
-            <p class="entry-where">London, United Kingdom</p>
-          </div>
-          <div class="prose">
-            <p>Independent work alongside the course: LOB Lab and Lornesse Research.</p>
-          </div>
-        </article>
-
-        <article class="entry" data-sheet-target="s-edu-school" data-sheet-title="A-levels">
-          <div class="entry-row">
-            <h3 class="entry-title">A-levels<a href="https://hass-nation.github.io/site" aria-label="A-levels"><img class="crest" src="../assets/images/cv/school.png" alt="" style="--ch: 9.56" width="360" height="300" loading="lazy" /></a></h3>
-            <p class="entry-date">2024 &#8211; 2026</p>
-          </div>
-          <div class="entry-row">
-            <p class="entry-role">A Levels / High School Diploma <span class="dot">・</span>Activities</p>
-            <p class="entry-where">London, United Kingdom</p>
-          </div>
-          <div class="prose">
-            <p>Completed 2026. Head of the Data Science Society, 2025.</p>
-          </div>
-        </article>
-      </section>
-
-      <!-- ═══════════════ EXPERIENCE ═════════════════════════════ -->
-      <section class="chapter" id="experience" aria-labelledby="h-experience">
-        <div class="mark" data-depth="22" data-drift="10" data-spin="-1.7" style="--x: 1; --y: 56; --w: 165" aria-hidden="true">
-          <img src="../assets/images/cv/employer-2.png" alt="" width="360" height="300" loading="lazy" />
-        </div>
-
-        <div class="head-row">
-
-          <h2 class="rule-head" id="h-experience"><span class="cap">E</span>xperience</h2>
-
-          <button class="head-open" type="button" data-sheet-target="s-experience" data-sheet-title="Experience" aria-label="Open the Experience summary">Summary&nbsp;(+)</button>
-
-        </div>
-        <article class="entry" data-sheet-target="s-exp-two" data-sheet-title="Head of Data Science Society">
-          <div class="entry-row">
-            <h3 class="entry-title">Head of Data Science Society | <a class="org" href="https://hass-nation.github.io/site">Data Science Society</a><a href="https://hass-nation.github.io/site" aria-label="Data Science Society"><img class="crest" src="../assets/images/cv/employer-2.png" alt="" style="--ch: 9.56" width="360" height="300" loading="lazy" /></a></h3>
-            <p class="entry-date">June 2025 &#8211; December 2025 | London, United Kingdom</p>
-          </div>
-          <ul class="bullets">
-            <li>Led the society through the 2025 autumn term.</li>
-            <li>The society team took part in seven student hackathons.</li>
-          </ul>
-        </article>
-      </section>
-
-      <!-- ═══════════ SELECTED WORK, PROJECTS, AND AWARDS ════════ -->
-      <section class="chapter" id="work" aria-labelledby="h-work">
-        <div class="mark" data-depth="24" data-drift="8" data-spin="-1.2" style="--x: 72; --y: 2; --w: 195" aria-hidden="true">
-          <img src="../assets/images/cv/society.png" alt="" width="360" height="300" loading="lazy" />
-        </div>
-
-        <div class="head-row">
-
-          <h2 class="rule-head" id="h-work"><span class="cap">S</span>elected <span class="cap">W</span>ork, <span class="cap">P</span>rojects, and <span class="cap">A</span>wards</h2>
-
-          <button class="head-open" type="button" data-sheet-target="s-work" data-sheet-title="Selected Work, Projects &amp; Awards" aria-label="Open the Selected Work summary">Summary&nbsp;(+)</button>
-
-        </div>
-
-        <div class="sub-head">
-          <h3>Awards, Activities &amp; Commendations</h3>
-          <span class="head-tools">
-            <button class="head-open" type="button" data-sheet-target="s-awards" data-sheet-title="Awards, Activities &amp; Commendations" aria-label="Expand the Awards summary">Summary&nbsp;(+)</button>
-            <a class="more" href="./awards/">See More (+)</a>
-          </span>
-        </div>
-        <ul class="bullets bullets--small bullets--tight">
-          <li data-sheet-target="s-award-hackathons" data-sheet-title="Hackathons"><b>Hackathons:</b> seven student hackathons with the society team; <a href="https://github.com/Theanesh-J/IceBeak_AI">2nd place</a> at the IEEE Hackathon, City St George's (2026).</li>
-        </ul>
-
-        <div class="sub-head">
-          <h3>Work &amp; Projects</h3>
-          <span class="head-tools">
-            <button class="head-open" type="button" data-sheet-target="s-projects" data-sheet-title="Work &amp; Projects" aria-label="Expand the Work and Projects summary">Summary&nbsp;(+)</button>
-            <a class="more" href="../?tab=projects">More Projects (+)</a>
-          </span>
-        </div>
-        <ul class="bullets bullets--small bullets--tight">
-          <li class="dated"><span><a class="bo" href="https://github.com/hass-nation/lob-lab">LOB Lab</a><b>;</b> Python research laboratory for limit-order-book simulation and execution-agent experiments.</span> <span class="when">January 2026 - Present</span></li>
-          <li class="dated"><span><a class="bo" href="https://github.com/hass-nation/GenCityFirstYearHack">PC Pet</a><b>;</b> Student planner with tasks, a calendar, focus sessions, and a virtual desktop companion.</span> <span class="when">September 2025 - December 2025</span></li>
-        </ul>
-
-        <div class="sub-head">
-          <h3>Skills &amp; Interests</h3>
-          <span class="head-tools">
-            <button class="head-open" type="button" data-sheet-target="s-skills" data-sheet-title="Skills &amp; Interests" aria-label="Expand the Skills summary">Summary&nbsp;(+)</button>
-            <a class="more" href="./skills/">Further Information (+)</a>
-          </span>
-        </div>
-        <ul class="bullets bullets--small bullets--tight">
-          <li data-sheet-target="s-skill-prog" data-sheet-title="Computer Programming"><span class="isr">Computer Programming:</span> <b>Python</b>, <b>TypeScript</b>, SQL.</li>
-          <li data-sheet-target="s-skill-data" data-sheet-title="Data &amp; Cloud Platforms"><span class="isr">Data &amp; Cloud:</span> AWS, PostgreSQL, Docker.</li>
-          <li data-sheet-target="s-skill-interests" data-sheet-title="Interests"><span class="isr">Interests:</span> Software, quantitative finance and algorithms, plus <a href="./languages/">languages</a>.</li>
-        </ul>
-      </section>
-
-      <!-- ═══════════════ REFERENCES ═══════════════════════════ -->
-      <section class="chapter" id="references" aria-labelledby="h-references">
-        <div class="head-row">
-          <h2 class="rule-head" id="h-references"><span class="cap">R</span>eferences</h2>
-          <button class="head-open" type="button" data-sheet-target="s-references" data-sheet-title="References" aria-label="Open the References summary">Summary&nbsp;(+)</button>
-        </div>
-        <div class="note">
-          <p>Available upon request &#8212; see the <a href="./references/">references page</a> for how to get in touch.</p>
-        </div>
-        <a class="port-callout" href="../portfolio/">
-          <span class="port-callout-kicker">Effectively, I already have these</span>
-          <span class="port-callout-title">Read the Portfolio <span aria-hidden="true">&#8594;</span></span>
-          <span class="port-callout-note">The same work, at length, with screenshots and write-ups.</span>
-        </a>
-      </section>
-
-    </main>
-
-
-    <!-- ══════════ SECTION SHEETS ══════════════════════════════════
-         Each panel below is inert markup until sheets.js clones it
-         into the sheet; the cards and headings that open them are
-         real links and real buttons, so nothing here is load-bearing
-         for reading the CV.                                         -->
-    <div class="cv-sheet-backdrop" id="cv-sheet-backdrop" hidden></div>
-    <div class="cv-sheet" id="cv-sheet" role="dialog" aria-modal="true" aria-label="Section detail" hidden>
-      <div class="cv-sheet-scroll">
-        <div class="cv-sheet-bar">
-          <span class="cv-sheet-bar-title"></span>
-          <button class="cv-sheet-close" type="button" data-sheet-close>
-            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
-            Close
-          </button>
-        </div>
-        <div class="cv-sheet-body"></div>
-      </div>
+  <div class="two">
+    <div>
+      <h2>Skills</h2>
+      <p><b>Languages:</b> Python, TypeScript, SQL<br>
+      <b>Tools:</b> FastAPI, React, LangGraph, Qdrant, PyTorch, LightGBM, Qt<br>
+      <b>Infra:</b> Linux, Docker, PostgreSQL, AWS, GitHub Actions</p>
     </div>
-
-        <template id="s-education">
-      <h2>Education</h2>
-      <p class="lede">BSc Computer Science at City St George's, following A-levels completed in 2026.</p>
-      <ul class="bullets bullets--tight">
-        <li><b>City St George’s, University of London</b> &#8212; BSc Computer Science, 2026&#8211;2029.</li>
-        <li><b>A-levels</b> &#8212; 2024&#8211;2026.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="#education">Read the full section <span aria-hidden="true">&#8595;</span></a></p>
-    </template>
-
-    <template id="s-edu-uni">
-      <h2>City St George’s, University of London</h2>
-      <p class="lede">BSc Computer Science &#8212; 2026&#8211;2029.</p>
-      <ul class="bullets bullets--tight">
-        <li>Independent work: LOB Lab and Lornesse Research.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="https://hass-nation.github.io/site">Visit the university <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-edu-school">
-      <h2>A-levels</h2>
-      <p class="lede">A Levels / High School Diploma &#8212; 2024&#8211;2026.</p>
-      <ul class="bullets bullets--tight">
-        <li>Completed 2026.</li>
-        <li>Head of the Data Science Society, 2025.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="https://hass-nation.github.io/site">Visit the school <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-experience">
-      <h2>Experience</h2>
-      <p class="lede">Student leadership: Head of the Data Science Society, 2025.</p>
-      <ul class="bullets bullets--tight">
-        <li><b>Head of Data Science Society &#8212; Data Science Society</b> (June&#8211;December 2025).</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="#experience">Read the full section <span aria-hidden="true">&#8595;</span></a></p>
-    </template>
-
-    <template id="s-exp-two">
-      <h2>Head of Data Science Society</h2>
-      <p class="lede">Data Science Society &#8212; June&#8211;December 2025.</p>
-      <ul class="bullets bullets--tight">
-        <li>Led the society through the 2025 autumn term.</li>
-        <li>The society team took part in seven student hackathons.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="https://hass-nation.github.io/site">Visit Data Science Society <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-work">
-      <h2>Selected Work, Projects &amp; Awards</h2>
-      <p class="lede">Projects, hackathons and the skills behind them.</p>
-      <ul class="bullets bullets--tight">
-        <li>Awards, activities and commendations.</li>
-        <li>Work and projects.</li>
-        <li>Skills and interests.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="#pages">Take any of the three at length <span aria-hidden="true">&#8593;</span></a></p>
-    </template>
-
-    <template id="s-awards">
-      <h2>Awards, Activities &amp; Commendations</h2>
-      <p class="lede">Seven student hackathons, and a 2nd-place finish at the IEEE Hackathon, City St George's (2026).</p>
-      <ul class="bullets bullets--tight">
-        <li>Hackathons, awards and activities.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./awards/">Open the full page <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-award-hackathons">
-      <h2>Hackathons</h2>
-      <p class="lede">Seven student hackathons with the society team; 2nd place at the IEEE Hackathon (2026).</p>
-      <ul class="bullets bullets--tight">
-        <li>ProofLingo &#8212; 2nd place, IEEE Hackathon at City St George's, 12 November 2026.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./awards/#h-hack">Open the full section <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-
-
-    <template id="s-projects">
-      <h2>Work &amp; Projects</h2>
-      <p class="lede">A limit-order-book research laboratory and a student planner with a virtual companion.</p>
-      <ul class="bullets bullets--tight">
-        <li>LOB Lab &#8212; January 2026 &#8211; present.</li>
-        <li>PC Pet &#8212; September&#8211;December 2025.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="../?tab=projects">All projects <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-skills">
-      <h2>Skills &amp; Interests</h2>
-      <p class="lede">Python and TypeScript for the work; SQL, PostgreSQL, AWS and Docker around it.</p>
-      <ul class="bullets bullets--tight">
-        <li>Programming, data and cloud platforms.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./skills/">Open the full page <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-skill-prog">
-      <h2>Computer Programming</h2>
-      <p class="lede">Python for research and APIs, TypeScript for web builds, SQL for data.</p>
-      <ul class="bullets bullets--tight">
-        <li>Python, TypeScript and SQL.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./skills/#h-prog">Open the full section <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-skill-data">
-      <h2>Data &amp; Cloud Platforms</h2>
-      <p class="lede">PostgreSQL for data; AWS and Docker for deployment.</p>
-      <ul class="bullets bullets--tight">
-        <li>Amazon Web Services, PostgreSQL and Docker.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./skills/#h-data">Open the full section <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-skill-interests">
-      <h2>Interests</h2>
-      <p class="lede">Software, quantitative finance and algorithms.</p>
-      <ul class="bullets bullets--tight">
-        <li>English native; French, Italian, Spanish and German at working levels.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./skills/#h-interests">Open the full section <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-languages">
-      <h2>Languages</h2>
-      <p class="lede">Languages across proficiency tiers, from native to beginner.</p>
-      <ul class="bullets bullets--tight">
-        <li>Native: English.</li>
-        <li>Advanced: French.</li>
-        <li>Intermediate: Italian, Spanish.</li>
-        <li>Beginner: German.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./languages/">Open the full page <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <template id="s-references">
-      <h2>References</h2>
-      <p class="lede">Available on request.</p>
-      <ul class="bullets bullets--tight">
-        <li>LinkedIn is the fastest way to reach me; referees are available on request.</li>
-      </ul>
-      <p class="cv-sheet-more"><a href="./references/">Open the references page <span aria-hidden="true">&#8594;</span></a></p>
-    </template>
-
-    <script src="cv.js?v=20260830" defer></script>
-    <script src="sheets.js?v=20260830" defer></script>
-  </body>
+    <div>
+      <h2>Spoken languages</h2>
+      <p>English (native) · French (advanced) · Italian, Spanish (intermediate) · German (beginner)</p>
+    </div>
+  </div>
+  <p class="meta" style="margin-top:24px">References available on request.</p>
+</article>
+</body>
 </html>

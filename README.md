@@ -1,57 +1,25 @@
 # hass-nation.github.io/site
 
-Source for my personal site and CV — **<https://hass-nation.github.io/site/>**
+My personal site: **https://hass-nation.github.io/site/**
 
-A multilingual, markdown-driven personal site: home, projects, experience, resources, blog, a standalone CV and a portfolio, an apps launcher, light/dark themes, video and bubble backgrounds, and a settings page. It is a static site — no build step beyond two small index generators — and deploys as-is to GitHub Pages.
+Plain HTML, CSS and JavaScript. No build step, no framework. GitHub Pages serves the repo as-is.
 
-Every page ships in **English, French, Italian, Japanese and Mandarin Chinese**, with a language switcher in the header.
-
-## Quick start
-
-```bash
-npm run dev          # serves the site at http://localhost:5500 (needs Python 3)
-npm run build        # regenerates posts/index.json and music/index.json (needs Node 18+)
+```
+index.html          the page
+assets/style.css    styles
+assets/main.js      order book demo, project list, colouring puzzle, scroll effects
+cv/index.html       printable CV
+404.html            not-found page
 ```
 
-Open <http://localhost:5500>. Do not open `index.html` via `file://`: the pages fetch markdown at runtime.
+To preview locally:
 
-## Where things live
+```bash
+python3 -m http.server 5500
+```
 
-| What | Where |
-| --- | --- |
-| Page content (all five languages) | `pages/*.md`: `home`, `projects`, `experience`, `resources`, `music`, `blog`, `info`, `apps`, `releases`, `footer`, `settings`, `404` |
-| Blog posts | `posts/YYYY-MM-DD-slug.md`; run `npm run build` to refresh `posts/index.json` |
-| Music entries | `music/YYYY-MM-DD-slug.md`, audio in `assets/audio/`, scores in `music/scores/` |
-| Apps launcher | `switcher/apps.json` and `switcher/icons/` |
-| UI strings, page titles and meta descriptions | `assets/js/i18n.js` |
-| SEO, JSON-LD, Open Graph | `index.html` `<head>` and `assets/js/seo.js` |
-| Standalone CV | `cv/` (`index.html`, `awards/`, `skills/`, `languages/`, `references/`) |
-| Standalone portfolio | `portfolio/index.html` |
-| Styles | `assets/css/` |
+then open http://localhost:5500.
 
-### The markdown dialect
+The order book at the top is a toy version of [LOB Lab](https://github.com/hass-nation/lob-lab). The puzzle is the Moser spindle, the 7-vertex graph behind the lower bound of 4 for the chromatic number of the plane.
 
-Pages are plain markdown plus a few fenced blocks. The important ones:
-
-- ```` ```language-content ```` with `::en`, `::fr`, `::zh`, `::ja`, `::it` sections: per-language content. Add `hide` to omit the language pill.
-- ```` ```projects-data ````, ```` ```experience-data ````, ```` ```resources-data ````: JSON arrays rendered as filterable cards.
-- ```` ```rotations ````, ```` ```title-rotations ````: typed/rotating text.
-- ```` ```carousel ```` with `--- 📸 Label` slides, ```` ```ipod-coverflow ````, ```` ```tcolorbox ````, ```` ```link-preview ````, ```` ```post-data ````.
-- `::vspace 1em`, `{.wow .animated .fadeInUp}` (reveal animations), `[text]{tip: …}` (tooltips), `[cmd]{kbd}` (key caps), `[Mac]{fa:brands/apple}` (Font Awesome icons).
-
-### Removing a language
-
-Delete its `::xx` sections from the markdown pages, its entries in `assets/js/i18n.js`, and its option in `pages/settings.md` (`data-options="en,fr,it,ja,zh"`).
-
-## Automation (GitHub Actions)
-
-- `.github/workflows/update-content-indexes.yml` regenerates `posts/index.json` and `music/index.json` when posts or music are pushed.
-- `.github/workflows/update-release-log.yml` appends each commit to `pages/releases.md` and updates the "Latest update" date in the footer.
-
-## Keyboard shortcuts (built in)
-
-`⌘/Ctrl + ,` settings · `⌘/Ctrl + M` minimal mode · `⌘/Ctrl + /` performance mode · `⌘/Ctrl + ;` video background · Ctrl/Cmd + \ toggles bubbles.
-
-## Licence
-
-Fonts under `assets/fonts/` are redistributable under the licences listed in `assets/fonts/README.md`.
+Instrument Serif is under the SIL Open Font License.
