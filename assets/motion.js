@@ -48,7 +48,7 @@
 
   /* Hero drifts and fades as you scroll away from it. */
   gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
-    .to(".hero-text", { yPercent: -12, autoAlpha: .2, ease: "none" }, 0)
+    .to(".hero-text", { yPercent: -8, ease: "none" }, 0)
     .to(".book", { yPercent: -8, ease: "none" }, 0)
     .to("#hero-bg", { yPercent: 25, autoAlpha: 0, ease: "none" }, 0);
 
@@ -94,24 +94,24 @@
     if (h.closest(".contact")) return;
     const s = split(h, "lines");
     gsap.from(s ? s.lines : h, {
-      yPercent: s ? 105 : 0, autoAlpha: s ? 1 : 0, duration: 1.1, ease: "expo.out", stagger: .1,
-      scrollTrigger: { trigger: h, start: "top 88%" },
+      yPercent: s ? 105 : 0, autoAlpha: s ? 1 : 0, duration: .9, ease: "expo.out", stagger: .08,
+      scrollTrigger: { trigger: h, start: "top 98%" },
     });
   });
 
   /* ---------- Generic reveals ---------- */
   const rise = (targets, trigger, vars = {}) => gsap.from(targets, {
-    y: 36, autoAlpha: 0, stagger: .08, clearProps: "transform,opacity,visibility", ...vars,
-    scrollTrigger: { trigger, start: "top 85%", ...(vars.scrollTrigger || {}) },
+    y: 24, autoAlpha: 0, duration: .7, stagger: .06, clearProps: "transform,opacity,visibility", ...vars,
+    scrollTrigger: { trigger, start: "top 98%", ...(vars.scrollTrigger || {}) },
   });
 
   rise(".filters button", ".filters", { y: 12, stagger: .04, duration: .6 });
   ScrollTrigger.batch(".proj", {
-    start: "top 92%", once: true,
-    onEnter: els => gsap.from(els, { y: 40, autoAlpha: 0, stagger: .07, duration: .8, clearProps: "transform,opacity,visibility" }),
+    start: "top 100%", once: true,
+    onEnter: els => gsap.from(els, { y: 24, autoAlpha: 0, stagger: .05, duration: .6, clearProps: "transform,opacity,visibility" }),
   });
   rise(".puzzle-text > :not(h2)", ".puzzle");
-  rise(".research article", ".research", { y: 60, stagger: .12, duration: 1 });
+  rise(".research article", ".research", { y: 40, stagger: .1, duration: .8 });
   rise(".about-copy p", ".about-grid");
 
   /* Stats count up from zero, keeping their real value in the HTML. */
@@ -120,7 +120,7 @@
     gsap.to(o, {
       v: to, duration: 1.6, ease: "power2.out",
       onUpdate: () => { el.textContent = o.v.toFixed(3); },
-      scrollTrigger: { trigger: el, start: "top 90%" },
+      scrollTrigger: { trigger: el, start: "top 98%" },
       immediateRender: false,
       onStart: () => { el.textContent = "0.000"; },
     });
@@ -128,7 +128,7 @@
 
   /* ---------- Moser spindle: edges draw themselves, then the dots pop in ---------- */
   const lines = q("#spindle line"), dots = q("#spindle circle");
-  const spin = gsap.timeline({ scrollTrigger: { trigger: "#spindle", start: "top 75%" } });
+  const spin = gsap.timeline({ scrollTrigger: { trigger: "#spindle", start: "top 90%" } });
   if (window.DrawSVGPlugin) spin.from(lines, { drawSVG: "50% 50%", duration: .9, stagger: .06, ease: "power2.inOut" });
   else spin.from(lines, { autoAlpha: 0, stagger: .05 });
   spin.from(dots, { attr: { r: 0 }, duration: .6, stagger: .05, ease: "back.out(3)", clearProps: "r" }, "-=.4");
@@ -147,8 +147,8 @@
   const hello = document.querySelector(".contact h2");
   const hs = window.SplitText ? SplitText.create(hello, { type: "chars", autoSplit: false }) : null;
   gsap.from(hs ? hs.chars : hello, {
-    yPercent: 80, autoAlpha: 0, rotate: 6, stagger: .04, ease: "none",
-    scrollTrigger: { trigger: ".contact", start: "top 90%", end: "top 45%", scrub: .8 },
+    yPercent: 80, autoAlpha: 0, rotate: 6, stagger: .035, duration: .8, ease: "back.out(1.6)",
+    scrollTrigger: { trigger: ".contact", start: "top 95%" },
   });
   rise(".contact p, .contact .btn", ".contact .hero-cta", { y: 20, stagger: .06 });
 
