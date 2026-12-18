@@ -13,6 +13,15 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion", "motion-pending");</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/Flip.min.js" defer></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/main.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
@@ -26,6 +35,8 @@
     <a href="cv/">CV</a>
   </div>
 </nav>
+
+<div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
 
 <header class="hero" id="top">
   <div class="hero-text">
@@ -106,8 +117,8 @@
       <h3>CASMI 2026</h3>
       <p>Identifying molecules from mass spectra, built offline with no pretrained weights: candidate generation, a fingerprint model and a LightGBM reranker.</p>
       <div class="stats">
-        <div><b data-count="0.803">0</b><span>MRR, same library</span></div>
-        <div><b data-count="0.597">0</b><span>MRR, library held out</span></div>
+        <div><b data-count="0.803">0.803</b><span>MRR, same library</span></div>
+        <div><b data-count="0.597">0.597</b><span>MRR, library held out</span></div>
       </div>
       <p class="muted">I report both because the first number flatters me. One "improvement" turned out to be a holdout leak, so I threw it out.</p>
     </article>
@@ -155,6 +166,5 @@
   <span>Hand-written HTML, CSS and JS. No frameworks.</span>
 </footer>
 
-<script src="assets/main.js"></script>
 </body>
 </html>

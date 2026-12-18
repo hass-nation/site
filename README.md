@@ -4,10 +4,14 @@ My personal site: **https://hass-nation.github.io/site/**
 
 Plain HTML, CSS and JavaScript. No build step, no framework. GitHub Pages serves the repo as-is.
 
+Motion uses [GSAP](https://gsap.com) (ScrollTrigger, SplitText, Flip, DrawSVG), [Lenis](https://lenis.darkroom.engineering) for smooth scrolling and [Vanta.js](https://www.vantajs.com) NET behind the hero. They're stored in `assets/vendor/` (see its README), not loaded from a CDN.
+
 ```
 index.html          the page
 assets/style.css    styles
-assets/main.js      order book demo, project list, colouring puzzle, scroll effects
+assets/main.js      order book demo, project list, colouring puzzle, nav
+assets/motion.js    GSAP animations, Lenis, Vanta (optional: the page works without it)
+assets/vendor/      third-party libraries, unmodified
 cv/index.html       printable CV
 404.html            not-found page
 ```

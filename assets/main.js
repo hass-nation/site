@@ -132,6 +132,7 @@ $$(".trade button").forEach(b => b.addEventListener("click", () => {
   fillEl.innerHTML = `${dir === "buy" ? "Bought" : "Sold"} <b>${qty}</b> at an average of <b>${(avg / 100).toFixed(4)}</b> across ${nl} price level${nl > 1 ? "s" : ""}` +
     (walk ? `, moving ${walk} tick${walk > 1 ? "s" : ""} through the book.` : ", all at the best price.");
   drawBook();
+  document.dispatchEvent(new CustomEvent("book:fill", { detail: { dir } }));
 }));
 
 for (let i = 0; i < 60; i++) book.step();
@@ -209,8 +210,15 @@ list.addEventListener("click", e => {
 
 $$(".filters button").forEach(b => b.addEventListener("click", () => {
   $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
-  const f = b.dataset.f;
-  $$(".proj").forEach(li => li.classList.toggle("hide", f !== "all" && !li.dataset.f.split(" ").includes(f)));
+  const f = b.dataset.f, items = $$(".proj");
+  const state = window.Flip && !reduced ? Flip.getState(items) : null;
+  items.forEach(li => li.classList.toggle("hide", f !== "all" && !li.dataset.f.split(" ").includes(f)));
+  if (state) Flip.from(state, {
+    duration: .55, ease: "power3.inOut", stagger: .03, absolute: true,
+    onEnter: els => gsap.fromTo(els, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .04 }),
+    onLeave: els => gsap.to(els, { autoAlpha: 0, duration: .25 }),
+    onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh(),
+  });
 }));
 
 /* ================= Moser spindle =================
@@ -245,10 +253,13 @@ $$(".filters button").forEach(b => b.addEventListener("click", () => {
   });
 
   const status = $("#p-status"), why = $("#p-why");
+  let lastClash = 0;
   function update() {
     dots.forEach((d, i) => d.style.fill = col[i] < 0 ? "" : COLS[col[i]]);
     let clash = 0;
     E.forEach(([i, j], k) => { const bad = col[i] >= 0 && col[i] === col[j]; lines[k].classList.toggle("clash", bad); clash += bad; });
+    if (clash > lastClash) document.dispatchEvent(new CustomEvent("puzzle:clash"));
+    lastClash = clash;
     const done = col.filter(c => c >= 0).length;
     status.className = "p-status";
     if (done === 7 && !clash) { status.textContent = "Valid. With a 4th colour it works."; status.classList.add("good"); }
@@ -256,7 +267,7 @@ $$(".filters button").forEach(b => b.addEventListener("click", () => {
     else status.textContent = `${done} of 7 coloured.`;
     if ((done === 7 && !$("#p-four").checked) || tries > 24) why.hidden = false;
   }
-  $("#p-reset").addEventListener("click", () => { col.fill(-1); update(); });
+  $("#p-reset").addEventListener("click", () => { col.fill(-1); tries = 0; why.hidden = true; update(); });
   $("#p-four").addEventListener("change", e => { if (!e.target.checked) col.forEach((c, i) => { if (c > 2) col[i] = -1; }); update(); });
   update();
 })();
@@ -264,25 +275,6 @@ $$(".filters button").forEach(b => b.addEventListener("click", () => {
 /* ================= Scroll effects ================= */
 const nav = $(".nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
-
-$$(".section > *, .research article, .timeline li").forEach(el => el.classList.add("rv"));
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in");
-  io.unobserve(e.target);
-  $$("[data-count]", e.target).forEach(countUp);
-}), { threshold: 0.15 });
-$$(".rv").forEach(el => io.observe(el));
-
-function countUp(el) {
-  const to = +el.dataset.count, t0 = performance.now(), dur = reduced ? 0 : 1200;
-  const tick = now => {
-    const k = dur ? Math.min(1, (now - t0) / dur) : 1;
-    el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(3);
-    if (k < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
 
 const navLinks = $$(".nav-links a[href^='#']");
 const spy = new IntersectionObserver(es => es.forEach(e => {
