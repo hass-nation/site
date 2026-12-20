@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone · Hassan Ejaz</title>
+<meta name="description" content="An agent harness for Physical-Engineering's Last Exam: long engineering tasks where the answer is a file a grader opens, not a chat reply.">
+<meta property="og:title" content="Keystone · Hassan Ejaz">
+<meta property="og:description" content="An agent harness for Physical-Engineering's Last Exam: long engineering tasks where the answer is a file a grader opens, not a chat reply.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/keystone/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/keystone/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">01 / 10 · AI</p>
+  <h1>Keystone</h1>
+  <p class="lede">An agent harness for Physical-Engineering's Last Exam: long engineering tasks where the answer is a file a grader opens, not a chat reply.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python 3.12 · WebSocket · LLM agents · PyMuPDF, python-docx, openpyxl, ezdxf</dd></div>
+    <div><dt>Status</dt><dd>Feature-complete; local suites pass. Not yet run on the dev set, so not yet submittable.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/keystone-agent">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="6">6</b><span>stages per task</span></div><div><b data-n="18">18</b><span>tuning tasks</span></div><div><b data-n="11">11</b><span>held-out tasks</span></div><div><b data-n="2">2</b><span>verify/repair rounds</span></div></div>
+</header>
+<section class="case-sec "><h2>The problem</h2><div class="prose">
+<p>Physical-Engineering's Last Exam (a Kaggle competition) hands an agent one long engineering task per connection: drawing sets, specs, schedules, building models. The deliverable is a spreadsheet, a memo, a PDF report or an IFC model that a grader opens and checks.</p>
+<p>The task container is offline and has unknown packages. A good answer written as text, in a container that can't produce an <code>.xlsx</code>, still scores nothing.</p></div></section><section class="case-sec "><h2>How it works</h2><div class="prose"><figure class="fig paper "><img src="img/architecture.webp" alt="Diagram of Keystone's containers and its six stages: survey, plan, build, verify, repair, seal." loading="lazy" decoding="async" width="1400" height="858"><figcaption>The harness runs in the serve container and parses and builds documents there; the task container only runs commands. Figure from the repo's docs.</figcaption></figure>
+<p>Keystone runs as a WebSocket server and takes each task through <b>survey → plan → build → verify → repair → seal</b>. Every stage has a deadline derived from the task's time limit, and a token cap stops one task from spending the whole budget.</p></div></section><section class="case-sec "><h2>What it does differently</h2><div class="prose"><ul><li><b>Reads documents where the libraries are.</b> File bytes are parsed in the harness container with PyMuPDF, python-docx, openpyxl and ezdxf, so a PDF drawing set, DOCX spec, XLSX schedule, DXF sheet or IFC model becomes text even when the task image has no parser.</li><li><b>Builds the deliverable, not only the text.</b> <code>make_file</code> writes a valid XLSX, DOCX, PDF, ZIP or IFC4 model from a JSON spec. The IFC builder numbers the STEP entities itself, so the output is a valid model, not an attempt at one.</li><li><b>Writes early.</b> A minimal valid file exists at every requested path within the first tool calls, so a timeout still leaves something gradable.</li><li><b>Checks with a second, independent context.</b> A reviewer reopens the files, recomputes the key numbers with read-only tools and returns gaps as JSON; the worker repairs them.</li><li><b>Seals deterministically.</b> The closing message lists every deliverable path and size even if the model's last reply is poor.</li></ul></div></section><section class="case-sec "><h2>Testing without the real thing</h2><div class="prose">
+<p>The local suite starts a mock evaluator that speaks the real competition protocol and a mock model that plays planner, worker and verifier. It asserts that commands, document extraction, repairs, usage reports and the final <code>done</code> frame all work, with no Docker and no paid model. A <code>fair_play.py</code> lint checks the submission for a task id, an answer or a stray host.</p></div></section><section class="case-sec "><h2>Where it stands</h2><div class="prose"><aside class="note honest"><p>The harness is feature-complete and every local suite passes, but it has <b>not run on the dev set yet</b>. That needs Docker, the competition kit and a model endpoint. The dev split is 18 tuning tasks and 11 held-out tasks; until those artifacts exist, the entry isn't submittable and there's no score to report.</p></aside></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../linux-audio-mixer/"><span>← Previous</span><b>Linux Audio Mixer</b></a>
+  <a href="../document-intelligence-agent/"><span>Next →</span><b>Document Intelligence Agent</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/keystone-agent">source ↗</a></span>
+</footer>
+</body>
+</html>

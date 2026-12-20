@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latch · Hassan Ejaz</title>
+<meta name="description" content="Fixed-term ADA loans on Cardano, backed by collateral and settled on-chain, with no one holding the funds in between.">
+<meta property="og:title" content="Latch · Hassan Ejaz">
+<meta property="og:description" content="Fixed-term ADA loans on Cardano, backed by collateral and settled on-chain, with no one holding the funds in between.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/latch/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/latch/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">05 / 10 · Markets · Hackathon · Cardano DevX Hackathon</p>
+  <h1>Latch</h1>
+  <p class="lede">Fixed-term ADA loans on Cardano, backed by collateral and settled on-chain, with no one holding the funds in between.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Aiken · MeshJS · TypeScript · React + Vite · Cardano</dd></div>
+    <div><dt>Status</dt><dd>Prototype. 107 on-chain checks and 94 off-chain tests pass. Unaudited; not deployed to Preprod yet.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/latch-protocol">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="107">107</b><span>Aiken checks passing</span></div><div><b data-n="94">94</b><span>off-chain unit tests</span></div><div><b>15 min</b><span>max accept window</span></div><div><b>1 h</b><span>default grace period</span></div></div>
+</header>
+<section class="case-sec "><h2>The idea</h2><div class="prose">
+<p>Borrow ADA for a fixed term without selling a long-term asset. A lender publishes an offer with fixed terms; a borrower accepts by locking a specific Cardano native token as collateral. Pay back in time and the collateral comes back. Don't, and after the deadline plus a grace window the lender can claim it. Everything is visible on-chain and acceptance is voluntary.</p></div></section><section class="case-sec "><h2>Protocol flow</h2><div class="prose"><ol class="steps"><li><b>Offer</b><span>The lender escrows the principal at the loan validator with immutable terms and mints a one-shot offer token whose name, derived from a spent UTxO, is the unique offer ID.</span></li><li><b>Accept</b><span>The borrower signs, supplies the collateral and receives the principal. The transaction's validity window is capped at 15 minutes, so a borrower can't push the due time far ahead.</span></li><li><b>Repay</b><span>Before the due time, or within the grace window after it, the borrower pays the lender (plus any protocol fee) and gets the collateral back.</span></li><li><b>Default</b><span>Only after the due time plus the grace window can the lender claim the collateral.</span></li><li><b>Cancel</b><span>The lender can reclaim an unaccepted offer at any time. An emergency pause blocks new acceptances only; repay, default and cancel keep working.</span></li></ol></div></section><section class="case-sec "><h2>What's built</h2><div class="prose"><ul><li><b>On-chain:</b> Aiken validators for the loan, the offer-token policy and an optional 2-of-3 governance script, with 107 checks covering every action and its failure cases, the accept window, grace boundaries, fees, pausing and token custody.</li><li><b>Off-chain:</b> MeshJS builders for offer, accept, repay, claim and cancel, a CLI and a deployment-manifest checker that recomputes script hashes and addresses. 94 unit tests, including generated term cases run against the bundled validator.</li><li><b>Frontend:</b> an offer market, active loans, all five actions, grace phases, shareable links, a collateral coverage helper and calendar reminders. A labelled sample mode never shows fake rows as chain data.</li></ul></div></section><section class="case-sec "><h2>Status, plainly</h2><div class="prose"><aside class="note honest"><div class="table-wrap"><table><thead><tr><th>Area</th><th>State</th></tr></thead><tbody><tr><td>On-chain validators</td><td>Compile; 107 checks pass</td></tr><tr><td>Off-chain builders</td><td>94 tests pass; devnet tests self-skip without Yaci DevKit</td></tr><tr><td>Frontend</td><td>Type-checks and builds; live path not run against a chain</td></tr><tr><td>Preprod deployment</td><td>None yet: no script address or transaction published</td></tr><tr><td>End-to-end test-network run</td><td>Not run</td></tr></tbody></table></div><p>It's a hackathon prototype: experimental, <b>unaudited</b>, and not for real funds.</p></aside></div></section><section class="case-sec "><h2>Known limitations</h2><div class="prose"><ul><li>No price oracle: collateral value is a judgement by both parties and can fall below the loan value. The UI says so.</li><li>One loan per offer, one collateral asset, exact repayment; no extensions or partial payments.</li><li>Fee, treasury and grace period are fixed per script address; changing them means a new deployment.</li><li>No audit, no independent fuzzing, no formal verification.</li></ul></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../hadwiger-nelson/"><span>← Previous</span><b>Hadwiger–Nelson</b></a>
+  <a href="../second-opinion/"><span>Next →</span><b>Second Opinion</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/latch-protocol">source ↗</a></span>
+</footer>
+</body>
+</html>

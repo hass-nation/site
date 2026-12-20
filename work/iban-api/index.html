@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBAN API · Hassan Ejaz</title>
+<meta name="description" content="Validates bank account numbers for 64 countries against ISO 13616 and, where the number encodes it, finds the bank behind them.">
+<meta property="og:title" content="IBAN API · Hassan Ejaz">
+<meta property="og:description" content="Validates bank account numbers for 64 countries against ISO 13616 and, where the number encodes it, finds the bank behind them.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/iban-api/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/iban-api/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">09 / 10 · Tools</p>
+  <h1>IBAN API</h1>
+  <p class="lede">Validates bank account numbers for 64 countries against ISO 13616 and, where the number encodes it, finds the bank behind them.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python · FastAPI · Pydantic · pytest · Render</dd></div>
+    <div><dt>Status</dt><dd>Working service with tests for every failure mode.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/iban-api">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="64">64</b><span>countries</span></div><div><b data-n="7">7</b><span>distinct error codes</span></div><div><b data-n="97">97</b><span>the modulus that does the work</span></div><div><b data-n="1">1</b><span>endpoint</span></div></div>
+</header>
+<section class="case-sec "><h2>Try the check</h2><div class="prose">
+<p>The same structure and checksum rules as the API, running in your browser. Nothing is sent anywhere.</p>
+<form class="iban" id="iban-form" autocomplete="off">
+  <label for="iban-in">IBAN</label>
+  <div class="iban-row"><input id="iban-in" spellcheck="false" placeholder="DE89 3704 0044 0532 0130 00"><button class="btn small" type="submit">Check</button></div>
+  <p class="iban-out" id="iban-out" aria-live="polite">Try the example, then change one digit.</p>
+</form>
+<script>window.IBAN_LENGTHS = {"AL":28,"AD":24,"AT":20,"AZ":28,"BH":22,"BE":16,"BA":20,"BR":29,"BG":22,"CR":22,"HR":21,"CY":28,"CZ":24,"DK":18,"DO":28,"EE":20,"FI":18,"FR":27,"GE":22,"DE":22,"GI":23,"GR":27,"GT":28,"HU":28,"IS":26,"IE":22,"IL":23,"IT":27,"JO":30,"KZ":20,"KW":30,"LV":21,"LB":28,"LI":21,"LT":20,"LU":20,"MK":19,"MT":31,"MR":27,"MU":30,"MD":24,"MC":27,"ME":22,"NL":18,"NO":15,"PK":24,"PS":29,"PL":28,"PT":25,"QA":29,"RO":24,"SM":27,"SA":24,"RS":22,"SK":24,"SI":19,"ES":24,"SE":24,"CH":21,"TN":24,"TR":26,"AE":23,"GB":22,"VG":24};</script></div></section><section class="case-sec "><h2>How the checksum works</h2><div class="prose">
+<p>An IBAN is a country code, two check digits and a domestic account number (the BBAN). To validate it: move the first four characters to the end, turn letters into numbers (A = 10 … Z = 35), and the whole thing must leave a remainder of 1 when divided by 97.</p>
+<p>The resulting number can be 30-plus digits long. Instead of converting it to a big integer, the validator reduces mod 97 one digit at a time, so the arithmetic stays small for any input length.</p></div></section><section class="case-sec "><h2>The API</h2><div class="prose">
+<p><code>POST /v1/iban/validate</code> with <code>{"iban": "DE89 3704 0044 0532 0130 00"}</code>. Spaces and case don't matter. A valid number returns the normalised IBAN, country, check digits, BBAN and, where known, the bank name and BIC (Commerzbank, <code>COBADEFFXXX</code> for the example).</p><div class="table-wrap"><table><thead><tr><th>Error code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>empty_input</code></td><td>Blank or whitespace only</td></tr><tr><td><code>too_short</code></td><td>Fewer than 5 characters after normalising</td></tr><tr><td><code>invalid_country_code</code></td><td>The first two characters aren't letters</td></tr><tr><td><code>unsupported_country</code></td><td>A valid country code that isn't in the ISO 13616 table</td></tr><tr><td><code>invalid_length</code></td><td>Wrong length for that country</td></tr><tr><td><code>invalid_characters</code></td><td>Characters outside A–Z and 0–9</td></tr><tr><td><code>checksum_invalid</code></td><td>The mod-97 check failed</td></tr></tbody></table></div><p>An invalid IBAN in a well-formed request still returns <code>200</code> with <code>valid: false</code>; only a malformed request body is a <code>400</code>.</p></div></section><section class="case-sec "><h2>Design</h2><div class="prose"><ul><li><code>validator.py</code>: pure validation with no web framework imports and no side effects.</li><li><code>bic_lookup.py</code>: bank and BIC by country and BBAN prefix, longest prefix first.</li><li><code>main.py</code>: the HTTP layer, request models and error mapping.</li></ul></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../pc-pet/"><span>← Previous</span><b>PC Pet</b></a>
+  <a href="../linux-audio-mixer/"><span>Next →</span><b>Linux Audio Mixer</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/iban-api">source ↗</a></span>
+</footer>
+</body>
+</html>
