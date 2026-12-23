@@ -172,7 +172,7 @@ const projects = [
     url: "https://github.com/Theanesh-J/IceBeak_AI" },
   { t: "Solana Swipe", f: ["hack"], stack: "TypeScript · React Native · Solana Pay · NFC", when: "Dec 2026",
     sub: "Pay someone by holding your phone near theirs. It settles on Solana.",
-    body: "Team hackathon build for Android. The receiving phone acts as a contactless tag holding a Solana Pay request, so any phone running the app can be the card or the terminal. Payments are real signed transactions on devnet, paid with test SOL. Nothing touches mainnet.",
+    body: "Team build for Android at the ALFRD Hackathon. The receiving phone acts as a contactless tag holding a Solana Pay request, so any phone running the app can be the card or the terminal. Payments are real signed transactions on devnet, paid with test SOL. Nothing touches mainnet.",
     url: "https://github.com/ejaz4/bug-free-guide" },
   { t: "PC Pet", f: ["hack"], stack: "React · Flask · Snowflake Cortex", when: "2025",
     sub: "A student planner with a desktop pet that keeps you honest.",
