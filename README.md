@@ -13,6 +13,8 @@ assets/main.js      order book demo, project list, colouring puzzle, nav
 assets/motion.js    GSAP animations, Lenis, Vanta (optional: the page works without it)
 assets/vendor/      third-party libraries, unmodified
 cv/index.html       printable CV
+work/<project>/     one case-study page per project, written from that project's repo
+assets/case.js      case-study pages: reveals, pet sprites, IBAN checker
 404.html            not-found page
 ```
 

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofLingo · Hassan Ejaz</title>
+<meta name="description" content="Localises UK product listings for Germany, then tells you which claims you can back up, which need a human, and why.">
+<meta property="og:title" content="ProofLingo · Hassan Ejaz">
+<meta property="og:description" content="Localises UK product listings for Germany, then tells you which claims you can back up, which need a human, and why.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/prooflingo/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/prooflingo/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">07 / 11 · AI · Hackathon · 12 Nov 2026</p>
+  <h1>ProofLingo<span class="badge">2nd place</span></h1>
+  <p class="lede">Localises UK product listings for Germany, then tells you which claims you can back up, which need a human, and why.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>TypeScript · TranslateGemma 4B · NLLB-200 600M · cloud model with schema validation</dd></div>
+    <div><dt>Status</dt><dd>2nd place, IEEE Hackathon at City St George's. Live demo online.</dd></div>
+    <div><dt>Role</dt><dd>Slides and pitch, in a team of five led by Theanesh</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/Theanesh-J/IceBeak_AI">Code ↗</a> &nbsp; <a href="https://prooflingo-ieee.netlify.app">Live demo ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b>2nd</b><span>place overall</span></div><div><b>24 h</b><span>to build it</span></div><div><b data-n="5">5</b><span>people on the team</span></div><div><b data-n="11">11</b><span>claims checked in the demo</span></div></div>
+</header>
+<section class="case-sec "><h2>The brief</h2><div class="prose">
+<p>The 48 Group's Track 2, <i>Scaling Globally with AI</i>: help a UK small business take a product into a new country by localising its listings, marketing and documentation, checking them against local rules, and being clear about where the AI can and can't be trusted.</p></div></section><section class="case-sec "><h2>What the team built</h2><div class="prose">
+<p>ProofLingo doesn't just translate. In the demo, a fictional brand (Northfield Skincare) launches a moisturiser in Germany. You list the claims you want to make and the evidence you have; every sentence is checked against that evidence and EU cosmetics law and sorted into <b>must fix</b>, <b>needs an expert</b>, <b>backed by evidence</b>, and <b>launch steps</b>. It translates the supplied text only and never invents new marketing copy.</p><figure class="fig "><img src="img/03-review-overview.webp" alt="ProofLingo review overview showing 1 sentence to fix, 2 needing an expert, 4 launch steps and 8 backed by evidence." loading="lazy" decoding="async" width="1400" height="758"><figcaption>The result at a glance: 1 to fix, 2 for an expert, 8 backed by evidence, across 11 claims.</figcaption></figure><div class="fig-pair"><figure class="fig "><img src="img/04-must-fix-details.webp" alt="Detail view flagging 'clinically proven' because there is no clinical study." loading="lazy" decoding="async" width="1400" height="758"><figcaption>"Clinically proven" with no clinical study: must fix.</figcaption></figure><figure class="fig "><img src="img/06-suggested-fix.webp" alt="A suggested replacement sentence with a 'What the law says' panel." loading="lazy" decoding="async" width="1400" height="758"><figcaption>A suggested fix that relies on the evidence the brand actually has.</figcaption></figure></div></div></section><section class="case-sec "><h2>The pipeline</h2><div class="prose"><ol class="steps"><li><b>Localise</b><span>German content with cultural adaptation and a product glossary.</span></li><li><b>Regulatory check</b><span>Flags with citations to a small set of curated legal excerpts. If no source is found, it says so.</span></li><li><b>Trust layer</b><span>Evidence matching, glossary consistency and model disagreement, turned into a category and a reason for each sentence.</span></li><li><b>Review</b><span>To-do, side-by-side and shop-preview views, with fix, edit or remove on every sentence.</span></li></ol><figure class="fig "><img src="img/05-model-variations.webp" alt="Two local translation models side by side with differing words highlighted." loading="lazy" decoding="async" width="1400" height="758"><figcaption>Local mode: TranslateGemma and NLLB-200 side by side. Where they disagree, the sentence is flagged for review.</figcaption></figure></div></section><section class="case-sec "><h2>My part</h2><div class="prose">
+<p>I made the slides and gave the pitch. The build was split by module: Theanesh (lead) did localisation and the local models, Yariel built the app and deployment, Adil did the regulatory retrieval, and Harun the trust scoring. Full credits are in the <a href="https://github.com/Theanesh-J/IceBeak_AI">team's repo</a>.</p></div></section><section class="case-sec "><h2>Limits</h2><div class="prose"><ul><li>German only; a second market was a stretch goal.</li><li>Not legal advice, and it says so on every screen. Uncertain output goes to a human.</li><li>Curated legal excerpts, not whole statutes.</li><li>Local mode needs the models on the same machine, so the hosted demo uses the cloud model.</li></ul></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../second-opinion/"><span>← Previous</span><b>Second Opinion</b></a>
+  <a href="../solana-swipe/"><span>Next →</span><b>Solana Swipe</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/Theanesh-J/IceBeak_AI">source ↗</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOB Lab · Hassan Ejaz</title>
+<meta name="description" content="A limit-order-book laboratory in Python: an exact-decimal matching engine, deterministic replay and execution research that keeps validation and test apart.">
+<meta property="og:title" content="LOB Lab · Hassan Ejaz">
+<meta property="og:description" content="A limit-order-book laboratory in Python: an exact-decimal matching engine, deterministic replay and execution research that keeps validation and test apart.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/lob-lab/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/lob-lab/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">03 / 11 · Markets · Jan 2026 – present</p>
+  <h1>LOB Lab</h1>
+  <p class="lede">A limit-order-book laboratory in Python: an exact-decimal matching engine, deterministic replay and execution research that keeps validation and test apart.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python 3.11+ · pytest · ruff · GitHub Actions · optional Gymnasium and Stable-Baselines3</dd></div>
+    <div><dt>Status</dt><dd>Milestone 7 of 7 (lob-lab 0.8.0). Research software; not connected to any broker or venue.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/lob-lab">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="7">7</b><span>milestones shipped</span></div><div><b data-n="6">6</b><span>baseline strategies</span></div><div><b data-n="0">0</b><span>floats near the money</span></div><div><b>95%</b><span>bootstrap interval on shortfall</span></div></div>
+</header>
+<section class="case-sec "><h2>Why build it</h2><div class="prose">
+<p>Most backtests are easy to fool: look-ahead in the replay, parameters tuned on the test set, floating-point cash, one lucky seed. LOB Lab was built in milestones, with the deterministic pieces and their assumptions written down before any strategy is evaluated. The order book at the top of the <a href="../../">home page</a> is a tiny cousin of its engine.</p></div></section><section class="case-sec "><h2>The engine</h2><div class="prose">
+<p><code>MatchingEngine</code> keeps a deque per price level, picks the best contra price and consumes orders first in, first out. A crossing order is the taker and fills at the resting maker's price. Every fill updates both sides' cash and inventory, charges configured maker/taker fees and appends a public trade print. Prices, quantities, cash, fees and P&amp;L are exact decimals; the engine itself uses only the standard library.</p>
+<p>It supports limit and market orders, GTC and IOC, partial fills, multi-level sweeps, cancellation, expiry, queue position, depth, microprice, and it rejects timestamps that go backwards.</p></div></section><section class="case-sec "><h2>Replay without peeking</h2><div class="prose">
+<p>Replay separates event time, observation time, order-arrival time, cancellation and expiry, and never puts a future event in an agent's context. On top sit six baselines: TWAP, ex-ante VWAP, participation, momentum, mean reversion and inventory-limited market making. Analytics cover implementation shortfall, slippage, an impact proxy (post-trade only, never an input), turnover, fees, inventory risk, P&amp;L and drawdown.</p></div></section><section class="case-sec "><h2>Keeping the evaluation honest</h2><div class="prose"><ul><li><b>Walk-forward splits.</b> Parameters are chosen on validation only; the test segment is replayed once, after they're fixed. Rolling folds aggregate disjoint out-of-sample windows.</li><li><b>Uncertainty that can't be gamed.</b> Reports carry a 95% bootstrap interval for shortfall, the winner's margin with a family-wise lower bound, an overlap flag, and an effective path count so duplicated seeds can't pass as independent evidence.</li><li><b>Capacity study.</b> Sweeps order size through the same workflow and brackets the size where the shortfall interval clears a stated budget.</li><li><b>Provenance.</b> Recorded inputs are pinned by SHA-256, row and quality counts, and a hash of the normalised event stream, all embedded in the report.</li><li><b>Two CI gates on results.</b> One regenerates every committed report and fails on any difference. The other keeps headline numbers in a baseline with tolerances; moving one past its tolerance needs an explicit <code>--accept "reason"</code>, recorded in history.</li></ul></div></section><section class="case-sec "><h2>A sample run</h2><div class="prose">
+<p>Three execution strategies on the same 200 seeded synthetic events (seed 17), each buying 20 units with identical latency, fees and slippage settings:</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th class=n>Filled</th><th class=n>Shortfall</th><th class=n>Slippage</th><th class=n>P&amp;L</th><th class=n>Drawdown</th></tr></thead><tbody><tr><td>TWAP</td><td class=n>20 / 20</td><td class=n>4.00 bps</td><td class=n>1.00 bps</td><td class=n>−1.60</td><td class=n>2.36</td></tr><tr><td>VWAP (ex-ante curve)</td><td class=n>20 / 20</td><td class=n>4.34 bps</td><td class=n>1.00 bps</td><td class=n>−1.67</td><td class=n>2.42</td></tr><tr><td>10% participation</td><td class=n>20 / 20</td><td class=n>2.30 bps</td><td class=n>1.00 bps</td><td class=n>−1.26</td><td class=n>2.42</td></tr></tbody></table></div><figure class="fig paper "><img src="img/cumulative-pnl.webp" alt="Line chart of cumulative mark-to-market P&L for TWAP, VWAP and 10% participation over 20 seconds." loading="lazy" decoding="async" width="1350" height="720"><figcaption>Cumulative mark-to-market P&amp;L from the committed sample report.</figcaption></figure><aside class="note honest"><p>This is simulator output on synthetic events. It demonstrates the software; it is <b>not evidence of a tradable edge</b>, and parameters weren't tuned on independent out-of-sample data.</p></aside></div></section><section class="case-sec "><h2>Known simplifications</h2><div class="prose"><ul><li>One instrument and one continuous book per engine. No hidden or iceberg orders, auctions, halts or self-trade prevention.</li><li>Historical replay has only top-of-book size, so aggressive orders can't sweep deeper levels; queue position is estimated.</li><li>Latency, fees and slippage are configured assumptions; jitter is seeded, not calibrated.</li><li>The reinforcement-learning task is a simplified synthetic environment, and PPO output must be compared with the supplied baseline.</li></ul><p><b>Next:</b> full-depth order-event replay, calibrated queue and latency models, exchange-specific matching rules and expanding-window walk-forward studies.</p></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../document-intelligence-agent/"><span>← Previous</span><b>Document Intelligence Agent</b></a>
+  <a href="../hadwiger-nelson/"><span>Next →</span><b>Hadwiger–Nelson</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/lob-lab">source ↗</a></span>
+</footer>
+</body>
+</html>

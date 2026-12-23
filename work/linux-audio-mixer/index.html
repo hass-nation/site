@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Audio Mixer · Hassan Ejaz</title>
+<meta name="description" content="Per-app volume and routing for Linux, because I wanted one: send Spotify to the headphones and the game to the speakers, and have it stick.">
+<meta property="og:title" content="Linux Audio Mixer · Hassan Ejaz">
+<meta property="og:description" content="Per-app volume and routing for Linux, because I wanted one: send Spotify to the headphones and the game to the speakers, and have it stick.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/linux-audio-mixer/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/linux-audio-mixer/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">11 / 11 · Tools</p>
+  <h1>Linux Audio Mixer</h1>
+  <p class="lede">Per-app volume and routing for Linux, because I wanted one: send Spotify to the headphones and the game to the speakers, and have it stick.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python · PySide6 (Qt 6) · PipeWire · WirePlumber · Fedora RPM</dd></div>
+    <div><dt>Status</dt><dd>Released as a Fedora 44 RPM. Package tested in a clean container; tray tested in a virtual KDE Plasma 6 session.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/linux-audio-routing">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b>RPM</b><span>packaged for Fedora 44</span></div><div><b data-n="3">3</b><span>PipeWire tools it drives</span></div><div><b>Auto</b><span>routing presets</span></div><div><b data-n="0">0</b><span>audio hardware needed to test</span></div></div>
+</header>
+<section class="case-sec "><h2>What it does</h2><div class="prose">
+<p>A Qt 6 window that lists every app currently playing audio, with its own volume slider, mute and output picker. It follows changes live as apps start and stop and devices come and go. On KDE Plasma it lives in the tray.</p></div></section><section class="case-sec "><h2>Routing presets</h2><div class="prose"><ol class="steps"><li><b>Make one</b><span>Start playback, click New, name the preset and pick an output for each app.</span></li><li><b>Apply it</b><span>It routes current playback and reports apps that aren't playing and outputs that aren't connected, applying the rest.</span></li><li><b>Go automatic</b><span>Pick a preset for automatic routing and it also applies to apps that start later and outputs that reconnect. Moving a stream by hand wins until playback restarts.</span></li></ol><p>Presets store app identities and PipeWire output names, not session IDs, so they survive restarts.</p></div></section><section class="case-sec "><h2>How it talks to PipeWire</h2><div class="prose">
+<p>The mixer reads the live audio graph with <code>pw-dump</code>, sets volume and mute with <code>wpctl</code>, and routes a stream by writing <code>target.object</code> with <code>pw-metadata</code>. It then checks the live graph for a direct link to the target, and reports failure instead of success if the stream or output reappears with a different identity. It watches for changes with <code>pactl subscribe</code>, and falls back to checking once a second.</p></div></section><section class="case-sec "><h2>Testing without speakers</h2><div class="prose"><ul><li>Unit tests feed in simulated PipeWire snapshots and check what's read, which command is sent and how a move is reported.</li><li>A smoke test starts a private PipeWire session with virtual outputs and silent streams, then checks that volume and mute only touch the selected stream and that moves leave everything else alone, including automatic routing when an output disconnects and reconnects.</li><li>CI runs the Qt widgets offscreen. Physical hardware and a real desktop are outside these checks, and the README says so.</li></ul></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../iban-api/"><span>← Previous</span><b>IBAN API</b></a>
+  <a href="../keystone/"><span>Next →</span><b>Keystone</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/linux-audio-routing">source ↗</a></span>
+</footer>
+</body>
+</html>

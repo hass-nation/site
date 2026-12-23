@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadwiger–Nelson · Hassan Ejaz</title>
+<meta name="description" content="A 509-vertex unit-distance graph that can't be coloured with four colours, with exact geometry and machine-checked proofs.">
+<meta property="og:title" content="Hadwiger–Nelson · Hassan Ejaz">
+<meta property="og:description" content="A 509-vertex unit-distance graph that can't be coloured with four colours, with exact geometry and machine-checked proofs.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/hadwiger-nelson/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/hadwiger-nelson/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">04 / 11 · Maths · 2026</p>
+  <h1>Hadwiger–Nelson</h1>
+  <p class="lede">A 509-vertex unit-distance graph that can't be coloured with four colours, with exact geometry and machine-checked proofs.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python · SAT solving · DRAT certificates · exact arithmetic · Lean 4</dd></div>
+    <div><dt>Status</dt><dd>Candidate verified (Dec 2026). No novelty or record claim pending a prior-art comparison.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/hadwiger-nelson-progress">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="509">509</b><span>vertices</span></div><div><b data-n="2241">2,241</b><span>unit-length edges</span></div><div><b data-n="112010">112,010</b><span>steps in the longest replayed proof</span></div><div><b data-n="5">5</b><span>colours needed</span></div></div>
+</header>
+<section class="case-sec "><h2>The question</h2><div class="prose">
+<p>Colour every point of the plane so that no two points exactly one unit apart share a colour. How many colours do you need? That number, the chromatic number of the plane, is known to be at least 5 and at most 7. Lower bounds come from finite graphs drawn with every edge of length exactly 1: if one of them can't be coloured with <i>k</i> colours, neither can the plane.</p><figure class="fig paper "><img src="img/moser-spindle.svg" alt="The Moser spindle: seven points and eleven unit edges forming two rhombi that share a vertex." loading="lazy" decoding="async" width="660" height="470"><figcaption>The Moser spindle, the 7-vertex graph behind the old lower bound of 4. It's the <a href="../../#puzzle">puzzle on the home page</a>.</figcaption></figure></div></section><section class="case-sec "><h2>Small proofs first</h2><div class="prose">
+<p>The project starts with the classics. A Lean 4 proof, using only Lean's core library, shows the Moser spindle has no proper 3-colouring by the forcing argument: each diamond forces its far tip to match the shared vertex, so the two tips must match each other, but they're joined by an edge. Lean proves the graph fact; a Python suite checks the geometry with exact arithmetic in ℚ(√3, √11).</p><div class="fig-pair"><figure class="fig paper "><img src="img/golomb.svg" alt="The Golomb graph, a 10-vertex unit-distance graph." loading="lazy" decoding="async" width="620" height="560"><figcaption>The Golomb graph, another small graph that needs 4 colours.</figcaption></figure><figure class="fig paper "><img src="img/seven-coloring.svg" alt="A hexagonal tiling of the plane coloured with seven colours." loading="lazy" decoding="async" width="760" height="440"><figcaption>The upper bound: a hexagon tiling that colours the plane with 7.</figcaption></figure></div></div></section><section class="case-sec "><h2>The 509-vertex candidate</h2><div class="prose">
+<p>Aubrey de Grey showed in 2018 that some unit-distance graph needs 5 colours. This project searches for and certifies such graphs. The headline candidate starts from a 2,242-edge graph, removes five edges and adds one exact point with four unit edges: 2,242 − 5 + 4 = 2,241.</p><ol class="steps"><li><b>Exact geometry</b><span>Coordinates are recovered exactly in the field ℚ(√3, √5, √11). The check found zero non-unit edges and zero coincident points.</span></li><li><b>No 4-colouring</b><span>The 4-colouring question is encoded as SAT. The solver's DRAT certificate is checked by drat-trim and independently re-checked: <code>s VERIFIED</code>.</span></li><li><b>A 5-colouring</b><span>A proper 5-colouring is reloaded and checked on all 2,241 edges.</span></li></ol></div></section><section class="case-sec "><h2>December 2026: checking the checkers</h2><div class="prose"><ul><li>A separate pure-Python RUP checker, with no drat-trim involved, replayed two complete 509-vertex certificates (86,478 and 112,010 additions) to the empty clause in 69 s and 96 s.</li><li>An encoder audit re-derived each CNF from the graph's edge list and found zero missing clauses.</li><li>A different 2,433-edge census graph was shown to be vertex-critical: all 509 one-vertex deletions are 4-colourable, so no deletion-based minimisation can shrink it.</li></ul><div class="table-wrap"><table><thead><tr><th>Graph</th><th class=n>Vertices</th><th class=n>Edges</th><th>What's established</th></tr></thead><tbody><tr><td>Exact parts-509 rebuild</td><td class=n>509</td><td class=n>2,442</td><td>Non-4-colourability of a 2,441-edge spanning subgraph (checked DRAT)</td></tr><tr><td>Census parts-509</td><td class=n>509</td><td class=n>2,433</td><td>Non-4-colourable and vertex-critical</td></tr><tr><td>Reduced parts-509</td><td class=n>509</td><td class=n>2,294</td><td>5-chromatic and vertex-critical</td></tr><tr><td>Replacement graph</td><td class=n>509</td><td class=n>2,259</td><td>5-chromatic and edge-critical</td></tr><tr><td>Current candidate</td><td class=n>509</td><td class=n>2,241</td><td>Non-4-colourable, checked 5-colouring, exact geometry</td></tr></tbody></table></div></div></section><section class="case-sec "><h2>What this does not claim</h2><div class="prose"><aside class="note honest"><ul><li>Not a claim of global edge-minimality or minimum order.</li><li>It doesn't improve the known bounds on the chromatic number of the plane.</li><li>Prior-art comparison is still in progress, so there's no novelty or record claim.</li></ul><p>There's also a self-checking <a href="https://hass-nation.github.io/hadwiger-nelson-progress/">computational essay</a> on the 5- and 7-colour bounds.</p></aside></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../lob-lab/"><span>← Previous</span><b>LOB Lab</b></a>
+  <a href="../latch/"><span>Next →</span><b>Latch</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/hadwiger-nelson-progress">source ↗</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Intelligence Agent · Hassan Ejaz</title>
+<meta name="description" content="Question answering over table-heavy financial filings, where every citation is checked against the pages that were actually retrieved.">
+<meta property="og:title" content="Document Intelligence Agent · Hassan Ejaz">
+<meta property="og:description" content="Question answering over table-heavy financial filings, where every citation is checked against the pages that were actually retrieved.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/document-intelligence-agent/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/document-intelligence-agent/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">02 / 11 · AI</p>
+  <h1>Document Intelligence Agent</h1>
+  <p class="lede">Question answering over table-heavy financial filings, where every citation is checked against the pages that were actually retrieved.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python · LangGraph · Qdrant · FastAPI · Docling · FlashRank</dd></div>
+    <div><dt>Status</dt><dd>Working pipeline with a measured ablation on a real 10-K. 17 mocked tests, strict typing, CI.</dd></div>
+    
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/agentic-rag-and-automated-eval-sys">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="96">96</b><span>pages in the test filing</span></div><div><b data-n="991">991</b><span>child chunks, 62 tables</span></div><div><b data-n="0.833">0.833</b><span>faithfulness with rerank</span></div><div><b data-n="0.5">0.500</b><span>faithfulness, dense only</span></div></div>
+</header>
+<section class="case-sec "><h2>The problem</h2><div class="prose">
+<p>SEC filings are dense, multi-column PDFs where the numbers that matter sit in tables. A chatbot that answers "revenue was $60.9B" and cites a real page number can still be wrong, and the citation makes it look right. The goal was a pipeline that either answers with verifiable citations or says it doesn't have the evidence.</p></div></section><section class="case-sec "><h2>The pipeline</h2><div class="prose"><ol class="steps"><li><b>Parse</b><span>Docling's layout model and TableFormer keep multi-column reading order; a pdfplumber fallback keeps column layout and re-inserts tables as Markdown.</span></li><li><b>Chunk</b><span>Heading-aware parent/child chunks. Tables stay atomic. Children carry their parent's text for small-to-big retrieval.</span></li><li><b>Index</b><span>Qdrant with named dense and sparse vectors. BM25 with a persisted vocabulary, so sparse vectors stay valid as the corpus grows.</span></li><li><b>Retrieve</b><span>Query decomposition, multi-query hybrid search fused with RRF, dedupe, cross-encoder rerank, a per-document diversity cap, then parent expansion.</span></li><li><b>Reason</b><span>A LangGraph state machine: decompose → retrieve → grade → (rewrite → retrieve)* → generate → verify, hard-capped on retries. Out of retries, it returns an insufficient-evidence answer instead of guessing.</span></li><li><b>Cite</b><span>Every marker is mapped back to a retrieved chunk. Anything that can't be mapped becomes <code>[unverified source]</code> and is reported.</span></li></ol></div></section><section class="case-sec "><h2>Measured ablation</h2><div class="prose">
+<p>Run on NVIDIA's FY2024 10-K (96 pages) with four single-fact questions whose gold answers were read off the PDF: revenue, net income, Data Center revenue and gross margin. CPU-only desktop, <code>bge-small-en-v1.5</code> embeddings, FlashRank reranker, Qdrant, and a local 3B model (<code>qwen2.5:3b</code>) for generation and grading. Ingestion took 406 s.</p><div class="table-wrap"><table><thead><tr><th>Variant</th><th class=n>Faithful­ness</th><th class=n>Context recall</th><th class=n>Source recall</th><th class=n>Citations</th><th class=n>p95</th></tr></thead><tbody><tr><td>Dense only</td><td class=n>0.500</td><td class=n>0.492</td><td class=n>1.000</td><td class=n>1.000</td><td class=n>2.84 s</td></tr><tr><td>Hybrid (dense + BM25)</td><td class=n>0.750</td><td class=n>0.543</td><td class=n>0.750</td><td class=n>0.500</td><td class=n>1.63 s</td></tr><tr><td>Hybrid + rerank</td><td class=n>0.833</td><td class=n>0.845</td><td class=n>1.000</td><td class=n>0.500</td><td class=n>8.84 s</td></tr><tr><td>Full pipeline*</td><td class=n>0.833</td><td class=n>0.845</td><td class=n>1.000</td><td class=n>0.500</td><td class=n>9.35 s</td></tr></tbody></table></div><p class="muted">* Adds query decomposition, self-correction and parent expansion.</p></div></section><section class="case-sec "><h2>What the numbers say, and don't</h2><div class="prose"><ul><li>Reranking is where the quality comes from: context recall 0.492 → 0.845 and faithfulness 0.500 → 0.833, for 4–7 s of CPU per query. Generation stays under a second.</li><li><b>Citation accuracy checks provenance, not correctness.</b> The dense-only baseline scores 1.000 while answering net income as $60.9B and failing two other cases, because it attaches real page numbers to unsupported claims. That's why the table reports faithfulness and recall next to it.</li><li>Self-correction never fired on these four questions (every case was sufficient first time), so <i>full</i> matches <i>hybrid + rerank</i>. The loop is exercised by mocked tests, not this dataset.</li><li>Two <i>full</i> answers left out inline citations and are reported as ungrounded. The 3B local model is the weak link, not the verifier.</li><li>With four cases, p95 is effectively the maximum of four samples. Treat this as a regression baseline for the stack, not a leaderboard.</li></ul></div></section><section class="case-sec "><h2>Quality gates</h2><div class="prose">
+<p><code>ruff</code>, strict <code>mypy</code> and 17 fully mocked tests run in CI without Docling, PyTorch or any model download. The tests cover chunk and table invariants, an in-memory hybrid index round trip, hallucinated-citation sanitising, the retry-then-answer path, the insufficient-evidence path (asserting the generator is never called) and the HTTP/SSE surface.</p></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../keystone/"><span>← Previous</span><b>Keystone</b></a>
+  <a href="../lob-lab/"><span>Next →</span><b>LOB Lab</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/agentic-rag-and-automated-eval-sys">source ↗</a></span>
+</footer>
+</body>
+</html>

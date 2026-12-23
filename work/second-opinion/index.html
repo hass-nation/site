@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Opinion · Hassan Ejaz</title>
+<meta name="description" content="Agents that argue with each other before giving you an answer, and hand back the dissent and the open questions with the verdict.">
+<meta property="og:title" content="Second Opinion · Hassan Ejaz">
+<meta property="og:description" content="Agents that argue with each other before giving you an answer, and hand back the dissent and the open questions with the verdict.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/second-opinion/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/second-opinion/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">06 / 11 · AI · Hackathon · NERDCONF, Dec 2026</p>
+  <h1>Second Opinion</h1>
+  <p class="lede">Agents that argue with each other before giving you an answer, and hand back the dissent and the open questions with the verdict.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>Python · FastAPI · Server-Sent Events · SQLite · ASI:One models · Fetch.ai Agent Chat Protocol</dd></div>
+    <div><dt>Status</dt><dd>Backend built and tested offline. Not yet registered on Agentverse; provider access needs live verification.</dd></div>
+    <div><dt>Role</dt><dd>Product direction, external testing and pitch. Workstreams were built with AI coding agents.</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/second-opinion">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="4">4</b><span>adversarial agents</span></div><div><b>6 h</b><span>hackathon sprint</span></div><div><b data-n="8">8</b><span>streamed event types</span></div><div><b data-n="0">0</b><span>actions taken without approval</span></div></div>
+</header>
+<section class="case-sec "><h2>The idea</h2><div class="prose">
+<p>"Never trust a single intelligence." For a decision like an acquisition, one model's confident answer hides what it didn't check. Second Opinion runs an <b>advocate</b>, a <b>skeptic</b>, a <b>researcher</b> and an <b>analyst</b> independently, has them cross-examine each other's claims, verifies the evidence they cite, and produces an auditable verdict with the dissent and unknowns left in.</p></div></section><section class="case-sec "><h2>The demo case</h2><div class="prose">
+<p>Fictional acquisition documents that contradict each other: one says revenue is £10m, another £7m. The agents argue, quote checks tie each claim to a document (evidence IDs E1, E2 …), a deterministic numeric check flags the mismatch (N1 …), and the verdict asks for clarification instead of picking a number.</p></div></section><section class="case-sec "><h2>How it works</h2><div class="prose"><ol class="steps"><li><b>Case in</b><span><code>POST /api/cases</code> with a question and documents, then start it.</span></li><li><b>Debate, live</b><span>Arguments, rebuttals and verified evidence stream over SSE as named events: case_started, agent_argument, rebuttal, evidence_verified, verdict, action_proposed.</span></li><li><b>Verdict and report</b><span>A Markdown decision report with the verdict, the dissent and the missing information.</span></li><li><b>Actions, with consent</b><span>The verdict becomes proposed investigation tasks. Nothing happens until the user approves one, and approving twice doesn't create a duplicate.</span></li><li><b>In ASI:One</b><span>An Agent Chat Protocol bridge lets the same workflow run from chat, including <code>approve</code> and <code>status</code> commands.</span></li></ol></div></section><section class="case-sec "><h2>How it was built</h2><div class="prose">
+<p>NERDCONF's challenge, "Beyond Conversation", asked for agents that orchestrate multi-step work and produce real outcomes, discoverable through ASI:One. The six-hour plan split the build into three workstreams, each driven by a different AI coding agent (engine, frontend and integrations), with fixed API contracts between them. My part was product direction, credentials, external testing and the pitch.</p></div></section><section class="case-sec "><h2>Limits, as the repo states them</h2><div class="prose"><aside class="note honest"><ul><li>Exact quote matching against supplied documents is not fact-checking or entailment.</li><li>Numeric checks only flag explicitly labelled money amounts that differ across documents.</li><li>No browsing and no external messages. SQLite on a free host isn't durable storage.</li><li>Agentverse registration hasn't been done yet, so ASI:One can't discover the agent.</li></ul></aside></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../latch/"><span>← Previous</span><b>Latch</b></a>
+  <a href="../prooflingo/"><span>Next →</span><b>ProofLingo</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/second-opinion">source ↗</a></span>
+</footer>
+</body>
+</html>
