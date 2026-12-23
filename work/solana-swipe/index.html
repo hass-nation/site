@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Swipe · Hassan Ejaz</title>
+<meta name="description" content="Pay someone by holding your phone near theirs, the way you'd tap a bank card. It settles on Solana.">
+<meta property="og:title" content="Solana Swipe · Hassan Ejaz">
+<meta property="og:description" content="Pay someone by holding your phone near theirs, the way you'd tap a bank card. It settles on Solana.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/solana-swipe/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/solana-swipe/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">08 / 11 · Hackathon · Dec 2026</p>
+  <h1>Solana Swipe</h1>
+  <p class="lede">Pay someone by holding your phone near theirs, the way you'd tap a bank card. It settles on Solana.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>TypeScript · React Native + Expo · Solana Kit · Solana Pay · NFC</dd></div>
+    <div><dt>Status</dt><dd>Prototype from the ALFRD Hackathon. Android only, on Solana devnet with test money.</dd></div>
+    <div><dt>Role</dt><dd>Research, plus the transit and voice prototypes, in a team of four</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/ejaz4/bug-free-guide">Code ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="2">2</b><span>phones, no card reader</span></div><div><b data-n="3">3</b><span>modes: pay, receive, merchant</span></div><div><b data-n="5">5</b><span>devnet test payments logged in the README</span></div><div><b data-n="4">4</b><span>people on the team</span></div></div>
+</header>
+<section class="case-sec "><h2>The idea</h2><div class="prose">
+<p>Paying someone in crypto usually means copying an address or scanning a code. Tapping a bank card is easier, but taking card payments needs a terminal and a merchant account. Solana Swipe puts both halves on ordinary Android phones: one acts as the card, the other as the terminal.</p><figure class="fig "><img src="img/banner.svg" alt="Solana Swipe banner: a payment card sending out contactless waves." loading="lazy" decoding="async" width="1280" height="440"><figcaption>The team's banner for the project.</figcaption></figure></div></section><section class="case-sec "><h2>How a tap works</h2><div class="prose">
+<ol class="steps"><li><b>Request</b><span>The receiving phone uses Android Host Card Emulation to act as a contactless tag. The tag holds a standard Solana Pay request: who to pay, how much, and a one-time reference key.</span></li><li><b>Read</b><span>The paying phone reads the tag over NFC, even with the app closed. If NFC isn't available, the same request shows as a QR code.</span></li><li><b>Pay</b><span>A sheet shows the payee, the amount and which card pays, and you swipe to confirm. Express mode skips the sheet. The transaction is signed on the phone, and the keys stay there.</span></li><li><b>Confirm</b><span>The reference key travels with the transfer, so the receiver can find that exact payment on chain and show Paid.</span></li></ol></div></section><section class="case-sec "><h2>What the team built</h2><div class="prose">
+<ul><li><b>Pay and Receive:</b> person to person, in SOL or USDC.</li><li><b>Merchant:</b> a phone on the counter works as the terminal. Bills arrive from a till through a small API.</li><li><b>Cards as wallets:</b> each card is its own Solana wallet, with artwork drawn from its address. One 12-word recovery phrase backs up every card made in the app.</li><li><b>Round-ups:</b> a merchant bill rounds up to the next dollar and the change buys a tokenised stock. On devnet these are stand-in tokens priced from the real ones, not actual shares.</li></ul></div></section><section class="case-sec "><h2>My part</h2><div class="prose">
+<p>The team credits me with research. I also built two prototypes, which live on side branches and aren't in the main app:</p><ul><li><b>Transit tap demo:</b> one phone is the rider, the other the gate. Tap in, tap out, and a zone fare is worked out and paid in devnet SOL. The gate checks the transaction's recipient, amount and memo before accepting the receipt. <a href="https://github.com/ejaz4/bug-free-guide/tree/feature/transit-tap-demo">Branch ↗</a></li><li><b>Voice:</b> spoken payment confirmations, and a merchant can say the amount and item instead of typing, both through ElevenLabs. <a href="https://github.com/ejaz4/bug-free-guide/tree/feature/elevenlabs-voice">Branch ↗</a></li></ul><p>Om and Ejaz were the developers and Soma worked on product. The credits are in the <a href="https://github.com/ejaz4/bug-free-guide">team's repo</a>.</p></div></section><section class="case-sec "><h2>Limits</h2><div class="prose">
+<ul><li>Devnet only. The payments are real signed transactions, but the money is test money.</li><li>Android only, and it needs a phone with NFC to tap.</li><li>The shop till is a demo stand-in, not a real point-of-sale system.</li><li>No real users or merchants yet.</li><li>The transit demo isn't affiliated with TfL and can't work with real ticket gates.</li></ul></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../prooflingo/"><span>← Previous</span><b>ProofLingo</b></a>
+  <a href="../pc-pet/"><span>Next →</span><b>PC Pet</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/ejaz4/bug-free-guide">source ↗</a></span>
+</footer>
+</body>
+</html>
