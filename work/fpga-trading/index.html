@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPGA Trading Infrastructure · Hassan Ejaz</title>
+<meta name="description" content="A trading system in simulation, from exchange to hardware: a C++20 matching engine, a simulated network, and a SystemVerilog pipeline that ranks arbitrage opportunities.">
+<meta property="og:title" content="FPGA Trading Infrastructure · Hassan Ejaz">
+<meta property="og:description" content="A trading system in simulation, from exchange to hardware: a C++20 matching engine, a simulated network, and a SystemVerilog pipeline that ranks arbitrage opportunities.">
+<meta property="og:image" content="https://hass-nation.github.io/site/assets/og.png">
+<meta property="og:url" content="https://hass-nation.github.io/site/work/fpga-trading/">
+<link rel="canonical" href="https://hass-nation.github.io/site/work/fpga-trading/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/instrument-serif/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<script src="../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../assets/vendor/SplitText.min.js" defer></script>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/case.js" defer></script>
+</head>
+<body class="case-page">
+<!-- Written from the project's own README and docs. -->
+<nav class="nav">
+  <a class="nav-mark" href="../../">HE</a>
+  <div class="nav-links">
+    <a href="../../#work" class="here">Work</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#about">About</a>
+    <a href="../../cv/">CV</a>
+  </div>
+</nav>
+
+<main class="case">
+<header class="case-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kicker">04 / 12 · Markets · Dec 2026 – present</p>
+  <h1>FPGA Trading Infrastructure</h1>
+  <p class="lede">A trading system in simulation, from exchange to hardware: a C++20 matching engine, a simulated network, and a SystemVerilog pipeline that ranks arbitrage opportunities.</p>
+  <dl class="facts">
+    <div><dt>Stack</dt><dd>C++20 · SystemVerilog · Python · Verilator, cocotb and Icarus · Yosys and nextpnr · GitHub Actions</dd></div>
+    <div><dt>Status</dt><dd>Milestone 14. Independent research prototype; simulated and routed with open tools, never run on a physical board.</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/hass-nation/fpga-trading-infrastructure">Code ↗</a> · <a href="https://github.com/hass-nation/fpga-trading-infrastructure/blob/main/research/technical_report.md">Technical report ↗</a></dd></div>
+  </dl>
+  <div class="case-stats"><div><b data-n="14">14</b><span>milestones</span></div><div><b data-n="6">6</b><span>pipeline stages, one candidate per cycle</span></div><div><b>16,384</b><span>test vectors for the scorer</span></div><div><b data-n="0">0</b><span>claims about real hardware speed</span></div></div>
+</header>
+<section class="case-sec "><h2>Why build it</h2><div class="prose">
+<p>If several venues quote the same instrument, some pairs of quotes cross, and something has to decide which one matters most before the quotes go stale. I wanted to build that whole path myself: the exchange, the network the quotes travel over, and the hardware that ranks them, with each part checked against something independent.</p></div></section><section class="case-sec "><h2>The path of a quote</h2><div class="prose">
+<ol class="steps"><li><b>Exchange</b><span>A C++20 order book with price-time priority, limit and market orders, GTC/IOC/FOK, partial fills and self-trade prevention. It's compared with a deliberately simple matcher over 50,000 random events.</span></li><li><b>Network</b><span>Quotes go out as 38-byte binary messages over a simulated leaf–spine network with finite buffers, ECMP routing and packet drops.</span></li><li><b>Ranking</b><span>Opportunities are scored in fixed point on profit, fees, liquidity, inventory, quote age and latency, and the top K are kept.</span></li><li><b>Execution</b><span>Both legs go to the simulated exchanges. Position changes only when a fill comes back, not when the order is sent.</span></li></ol></div></section><section class="case-sec "><h2>The hardware</h2><div class="prose">
+<p>The SystemVerilog design takes a 64-bit input stream, so a message arrives in five words instead of 38 bytes. It decodes and validates each message, joins it with its descriptor, scores it in a six-stage pipeline and keeps a sorted top K. Every multiply and add clamps on overflow and raises a flag, in the same order as the C++.</p>
+<p>The receive side can run on its own clock. A dual-clock FIFO with Gray-coded pointers carries words across, and start-of-packet markers let it recover when a packet is cut short.</p></div></section><section class="case-sec "><h2>Making it faster</h2><div class="prose">
+<p>The first scorer did all its arithmetic between two registers. Splitting it into six stages raised the estimated clock on a Lattice ECP5-85 by 2.97×, at the cost of four more cycles of latency:</p><div class="table-wrap"><table><thead><tr><th>32-bit scorer</th><th class=n>Two registers</th><th class=n>Six registers</th></tr></thead><tbody><tr><td>Estimated max clock</td><td class=n>12.868 MHz</td><td class=n>38.258 MHz</td></tr><tr><td>Latency</td><td class=n>2 cycles</td><td class=n>6 cycles</td></tr><tr><td>Logic cells</td><td class=n>3,059</td><td class=n>2,820</td></tr><tr><td>Flip-flops</td><td class=n>163</td><td class=n>643</td></tr><tr><td>18×18 multipliers</td><td class=n>28</td><td class=n>28</td></tr></tbody></table></div><p>In the full dual-clock design, the slowest path was then the inventory-risk term. I moved the absolute value one stage earlier and replaced the wide overflow comparisons with a sign-extension check. No extra stages, and the same results bit for bit in every test:</p><div class="table-wrap"><table><thead><tr><th>Ranking clock, full design</th><th class=n>Before</th><th class=n>After</th><th class=n>Gain</th></tr></thead><tbody><tr><td>Placement seed 1</td><td class=n>35.73 MHz</td><td class=n>43.45 MHz</td><td class=n>21.6%</td></tr><tr><td>Placement seed 2</td><td class=n>40.65 MHz</td><td class=n>42.35 MHz</td><td class=n>4.2%</td></tr></tbody></table></div><p>That averages 12.6% (geometric mean). The gap between the two seeds shows how much depends on placement. Figures are from <a href="https://github.com/hass-nation/fpga-trading-infrastructure/actions/runs/52039091657">this CI run</a>.</p></div></section><section class="case-sec "><h2>How it is checked</h2><div class="prose">
+<ul><li><b>C++ against RTL.</b> The same generated vectors go through the software and the hardware simulation, with random stalls and resets in the middle.</li><li><b>Independent oracle.</b> 4,096 vectors at each of 8, 16, 32 and 64 bits, worked out in Python with unlimited precision.</li><li><b>SAT proofs.</b> Yosys proves the overflow shortcut at all four widths. Old and new scorers are also proved equivalent, but only at 2 and 3 bits over ten clock steps.</li><li><b>Clock crossing.</b> 18 combinations of FIFO depth, clock ratio and stalls, 4,608 frames checked.</li><li><b>CI.</b> Tests, sanitizers, synthesis, routing and the timing comparison run on every push.</li></ul></div></section><section class="case-sec "><h2>What the experiments showed</h2><div class="prose">
+<ul><li><b>Congestion kills signals without dropping anything.</b> Queueing alone pushed p99 quote latency from 2,158 to 11,486 ns in the model, and all three opportunities went stale.</li><li><b>Number width matters.</b> On a stress workload, 16-bit scores saturated every time and ranked no better than chance. 32-bit kept the right top five, and 64-bit matched a 128-bit reference exactly.</li><li><b>Hedging costs money.</b> When one leg filled only four of ten units, hedging the rest turned a planned gain of 10 into a loss of 20.</li><li><b>One optimisation did nothing.</b> The bounded heap for software ranking was no faster than a full sort on the workload I tested. That result stays in the report.</li></ul></div></section><section class="case-sec "><h2>What this does not claim</h2><div class="prose">
+<aside class="note honest"><ul><li>Clock speeds are nextpnr estimates. Nothing has been loaded onto a board, and the clock crossing has no physical sign-off.</li><li>There is no measured speedup over the CPU. That needs the same workload on real hardware.</li><li>Prices, liquidity and network traffic are made up. None of this is evidence of trading profit.</li><li>The message format is my own, not a real exchange protocol.</li></ul></aside><p><b>Next:</b> moving the remaining execution experiments onto the new venue router and going further on recovery after a crash.</p></div></section>
+<nav class="case-next" aria-label="More projects">
+  <a href="../lob-lab/"><span>← Previous</span><b>LOB Lab</b></a>
+  <a href="../hadwiger-nelson/"><span>Next →</span><b>Hadwiger–Nelson</b></a>
+</nav>
+</main>
+<footer class="foot">
+  <span>Hassan Ejaz · London</span>
+  <span>Written from the project's repo · <a href="https://github.com/hass-nation/fpga-trading-infrastructure">source ↗</a></span>
+</footer>
+</body>
+</html>

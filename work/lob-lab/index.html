@@ -35,7 +35,7 @@
 <main class="case">
 <header class="case-head">
   <a class="back" href="../../#work">← All work</a>
-  <p class="kicker">03 / 11 · Markets · Jan 2026 – present</p>
+  <p class="kicker">03 / 12 · Markets · Jan 2026 – present</p>
   <h1>LOB Lab</h1>
   <p class="lede">A limit-order-book laboratory in Python: an exact-decimal matching engine, deterministic replay and execution research that keeps validation and test apart.</p>
   <dl class="facts">
@@ -54,7 +54,7 @@
 <p>Three execution strategies on the same 200 seeded synthetic events (seed 17), each buying 20 units with identical latency, fees and slippage settings:</p><div class="table-wrap"><table><thead><tr><th>Strategy</th><th class=n>Filled</th><th class=n>Shortfall</th><th class=n>Slippage</th><th class=n>P&amp;L</th><th class=n>Drawdown</th></tr></thead><tbody><tr><td>TWAP</td><td class=n>20 / 20</td><td class=n>4.00 bps</td><td class=n>1.00 bps</td><td class=n>−1.60</td><td class=n>2.36</td></tr><tr><td>VWAP (ex-ante curve)</td><td class=n>20 / 20</td><td class=n>4.34 bps</td><td class=n>1.00 bps</td><td class=n>−1.67</td><td class=n>2.42</td></tr><tr><td>10% participation</td><td class=n>20 / 20</td><td class=n>2.30 bps</td><td class=n>1.00 bps</td><td class=n>−1.26</td><td class=n>2.42</td></tr></tbody></table></div><figure class="fig paper "><img src="img/cumulative-pnl.webp" alt="Line chart of cumulative mark-to-market P&L for TWAP, VWAP and 10% participation over 20 seconds." loading="lazy" decoding="async" width="1350" height="720"><figcaption>Cumulative mark-to-market P&amp;L from the committed sample report.</figcaption></figure><aside class="note honest"><p>This is simulator output on synthetic events. It demonstrates the software; it is <b>not evidence of a tradable edge</b>, and parameters weren't tuned on independent out-of-sample data.</p></aside></div></section><section class="case-sec "><h2>Known simplifications</h2><div class="prose"><ul><li>One instrument and one continuous book per engine. No hidden or iceberg orders, auctions, halts or self-trade prevention.</li><li>Historical replay has only top-of-book size, so aggressive orders can't sweep deeper levels; queue position is estimated.</li><li>Latency, fees and slippage are configured assumptions; jitter is seeded, not calibrated.</li><li>The reinforcement-learning task is a simplified synthetic environment, and PPO output must be compared with the supplied baseline.</li></ul><p><b>Next:</b> full-depth order-event replay, calibrated queue and latency models, exchange-specific matching rules and expanding-window walk-forward studies.</p></div></section>
 <nav class="case-next" aria-label="More projects">
   <a href="../document-intelligence-agent/"><span>← Previous</span><b>Document Intelligence Agent</b></a>
-  <a href="../hadwiger-nelson/"><span>Next →</span><b>Hadwiger–Nelson</b></a>
+  <a href="../fpga-trading/"><span>Next →</span><b>FPGA Trading Infrastructure</b></a>
 </nav>
 </main>
 <footer class="foot">
